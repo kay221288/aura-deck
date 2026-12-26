@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AURA: Fit &amp; Clash — The Secret Order of the Golden Eye</title>
+  <link rel="icon" type="image/webp" href="./assets/wax-seal.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Audio & Tactile Foley Channels -->
+  <audio id="audio-summons" src="./assets/summons.mp3" preload="metadata"></audio>
+  <audio id="atelier-bgm" src="./assets/atelier-music.m4a" loop preload="none"></audio>
+  <audio id="closet-quip-audio" src="./assets/darling-im-closet.mp3" preload="none"></audio>
+  <audio id="sfx-stamp" src="./assets/sfx-stamp.wav" preload="none"></audio>
+  <audio id="sfx-laser" src="./assets/sfx-laser.wav" preload="none"></audio>
+  <audio id="sfx-crown" src="./assets/sfx-crown.wav" preload="none"></audio>
+  <audio id="sfx-drop" src="./assets/sfx-drop.wav" preload="none"></audio>
+  <audio id="sfx-shimmer" src="./assets/sfx-shimmer.wav" preload="none"></audio>
+  <audio id="sfx-click" src="./assets/sfx-click.wav" preload="none"></audio>
+
+  <!-- Espresso-Burgundy Glass Top Navigation Bar -->
+  <header class="maison-nav" id="maison-nav">
+    <button class="maison-mark" data-jump="0" type="button">
+      <strong>AURA</strong>
+      <span>Fit &amp; Clash</span>
+    </button>
+
+    <nav class="nav-chapters" id="nav-chapters" aria-label="Presentation chapters">
+      <button class="nav-ch active" data-group="pre" data-jump="0" type="button">Premiere</button>
+      <button class="nav-ch" data-group="0" data-jump="2" type="button">The Order</button>
+      <button class="nav-ch" data-group="3" data-jump="5" type="button">Problem</button>
+      <button class="nav-ch" data-group="4" data-jump="6" type="button">4 Powers</button>
+      <button class="nav-ch" data-group="5" data-jump="7" type="button">Academy</button>
+      <button class="nav-ch" data-group="6" data-jump="8" type="button">AI Stack</button>
+      <button class="nav-ch" data-group="8" data-jump="10" type="button">Clash</button>
+      <button class="nav-ch" data-group="closet" data-jump="11" type="button">C.L.O.S.E.T.</button>
+      <button class="nav-ch" data-group="10" data-jump="12" type="button">Craft</button>
+      <button class="nav-ch" data-group="12" data-jump="14" type="button">Live Demo</button>
+      <button class="nav-ch" data-group="9" data-jump="15" type="button">Future</button>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="key-btn" id="btn-bgm" type="button" title="Toggle Atelier Soundtrack">♫</button>
+      <button class="key-btn" id="btn-lens-v" type="button" title="Vision Mode — Dr. Ling Lo (Key: V)">[V] <span class="hide-xs">Vision</span></button>
+      <button class="key-btn" id="btn-lens-s" type="button" title="Systems Mode — Prof. Min-Chun Hu (Key: S)">[S] <span class="hide-xs">Systems</span></button>
+      <button class="key-btn" id="btn-portal-l" type="button" title="Live App Portal (Key: L)">[L] <span class="hide-xs">Live</span></button>
+      <span class="sec-count" id="sec-count">01 / 16</span>
+    </div>
+  </header>
+
+  <!-- Right-Edge Vertical Gold Chapter Rail -->
+  <aside class="side-rail" id="side-rail" aria-label="Slide progress"></aside>
+
+  <!-- Floating Bottom-Right Pager -->
+  <div class="deck-pager" aria-label="Slide navigation">
+    <button id="pager-prev" type="button" aria-label="Previous slide">←</button>
+    <span id="pager-count">01 / 16</span>
+    <button id="pager-next" type="button" aria-label="Next slide">→</button>
+  </div>
+
+  <!-- Mandatory Vertical Snap-Scroll Presentation Container -->
+  <main class="snap-scroller" id="snap-scroller">
+
+    <!-- ==================== PAGE 01: CLOSED CURTAIN -> DRAMATIC GOLD CINEMA POSTER WALL ==================== -->
+    <section class="act act-premiere" id="s0-curtain" data-idx="0" data-nav="pre">
+      <div class="cinema-hall">
+        <div class="cinema-wall-texture" aria-hidden="true"></div>
+        <div class="cinema-light-cone" aria-hidden="true"></div>
+        <div class="cinema-gold-floor" aria-hidden="true"></div>
+        <div class="cinema-wing-shadow" aria-hidden="true"></div>
+
+        <!-- Automatic Sliding Framed Cinema Poster Wall (12 Uncropped Posters Seamless Loop — Click Any Poster to Enlarge) -->
+        <div class="cinema-poster-track-wrap" aria-label="C.L.O.S.E.T. Hollywood Icon Cinema Poster Wall">
+          <div class="cinema-poster-track">
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="0" data-poster-title="The Devil Wears AURA" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-devil.webp" alt="The Devil Wears AURA" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="1" data-poster-title="AURA Marilyn Cover" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-marilyn.webp" alt="AURA Marilyn Cover" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="2" data-poster-title="Clueless — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-clueless.webp" alt="Clueless AURA Edition" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="3" data-poster-title="Titanic — A Clash by C.L.O.S.E.T." title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-titanic.webp" alt="Titanic A Clash by C.L.O.S.E.T." /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="4" data-poster-title="Wicked — AURA Fit &amp; Clash" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-wicked.webp" alt="Wicked AURA Fit Clash" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="5" data-poster-title="Pearl — A Clash by C.L.O.S.E.T." title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-pearl.webp" alt="Pearl A Clash by C.L.O.S.E.T." /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="6" data-poster-title="Gossip Girl — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-gossip.webp" alt="Gossip Girl AURA Edition" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="7" data-poster-title="Legally Blonde — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-legally.webp" alt="Legally Blonde AURA Edition" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="8" data-poster-title="The Hunger Games — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-hunger.webp" alt="Hunger Games AURA Edition" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="9" data-poster-title="Twilight — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-twilight.webp" alt="Twilight AURA Edition" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="10" data-poster-title="Scream Queens — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-scream.webp" alt="Scream Queens AURA Edition" /></div></figure>
+            <figure class="cinema-frame" role="button" tabindex="0" data-poster-idx="11" data-poster-title="AURA: Fit &amp; Clash — Official Movie Poster" title="Click to enlarge"><div class="cinema-mat"><img decoding="sync" src="./assets/cinema-official.webp" alt="AURA Official Movie Poster" /></div></figure>
+            <!-- Duplicate set for seamless infinite glide -->
+            <figure class="cinema-frame" data-poster-idx="0" data-poster-title="The Devil Wears AURA" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-devil.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="1" data-poster-title="AURA Marilyn Cover" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-marilyn.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="2" data-poster-title="Clueless — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-clueless.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="3" data-poster-title="Titanic — A Clash by C.L.O.S.E.T." title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-titanic.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="4" data-poster-title="Wicked — AURA Fit &amp; Clash" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-wicked.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="5" data-poster-title="Pearl — A Clash by C.L.O.S.E.T." title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-pearl.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="6" data-poster-title="Gossip Girl — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-gossip.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="7" data-poster-title="Legally Blonde — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-legally.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="8" data-poster-title="The Hunger Games — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-hunger.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="9" data-poster-title="Twilight — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-twilight.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="10" data-poster-title="Scream Queens — AURA Edition" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-scream.webp" alt="" /></div></figure>
+            <figure class="cinema-frame" data-poster-idx="11" data-poster-title="AURA: Fit &amp; Clash — Official Movie Poster" title="Click to enlarge"><div class="cinema-mat"><img src="./assets/cinema-official.webp" alt="" /></div></figure>
+          </div>
+        </div>
+
+        <!-- Closed Crimson Velvet Stage Curtains (slide completely clear on open) -->
+        <div class="stage-curtain-layer" id="stage-curtain-layer" aria-hidden="true">
+          <div class="velvet-drape velvet-drape--left" id="drape-left"></div>
+          <div class="velvet-drape velvet-drape--right" id="drape-right"></div>
+        </div>
+        <div class="curtain-seam-flash" id="curtain-seam-flash" aria-hidden="true"></div>
+
+        <!-- Center Curtain Seal Trigger -->
+        <div class="curtain-seal-overlay" id="curtain-seal-overlay">
+          <img class="curtain-seal-crest" decoding="sync" src="./assets/login-title.webp" alt="AURA: Fit &amp; Clash" />
+          <button class="curtain-open-btn" id="btn-open-curtains" type="button">OPEN THE CURTAINS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 02: WHAT IF DUOLINGO x DRESS TO IMPRESS HAD A CHILD? ==================== -->
+    <section class="act act--velvet" id="s0-hook" data-idx="1" data-nav="pre">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap">
+        <div class="hook-stage" id="hook-stage">
+          <div class="hook-impact-glow" id="hook-beam" aria-hidden="true"></div>
+
+          <div class="hook-head">
+            <div class="kicker">THE CONCEPT</div>
+            <h2 class="h-monument" id="hook-headline">What if...</h2>
+          </div>
+
+          <div class="hook-equation-row">
+            <article class="hook-parent-card hook-parent-card--duo" id="hook-step-1">
+              <div class="card-burst-ring" id="burst-duo" aria-hidden="true"></div>
+              <img class="hook-logo-duo" id="logo-duo-img" decoding="sync" src="./assets/logo-duolingo.webp" alt="Duolingo logo" />
+              <div>
+                <small>HABIT ENGINE</small>
+                <h3>Duolingo</h3>
+                <p>Daily streaks, bite-sized drills &amp; measurable mastery.</p>
+              </div>
+            </article>
+
+            <div class="hook-operator" id="hook-op-x" aria-hidden="true">×</div>
+
+            <article class="hook-parent-card hook-parent-card--dti" id="hook-step-2">
+              <div class="card-burst-ring" id="burst-dti" aria-hidden="true"></div>
+              <div class="hook-logo-dti-wrap">
+                <img class="hook-logo-dti" id="logo-dti-img" decoding="sync" src="./assets/logo-dti.webp" alt="Dress To Impress logo" />
+              </div>
+              <div>
+                <small>RUNWAY ARENA</small>
+                <h3>Dress To Impress</h3>
+                <p>Timed themes, live outfit voting &amp; podium thrill.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="hook-operator hook-operator--eq" id="hook-op-eq" aria-hidden="true">=</div>
+
+          <article class="hook-child-reveal" id="hook-step-3">
+            <div class="hook-child-sheen" id="hook-child-sheen" aria-hidden="true"></div>
+            <img class="hook-child-crest" decoding="sync" src="./assets/login-title.webp" alt="AURA: Fit &amp; Clash" />
+            <div class="hook-child-copy">
+              <div class="hook-child-eyebrow">HAD A CHILD? MEET</div>
+              <h3 class="hook-child-title">AURA: <em>Fit &amp; Clash</em></h3>
+              <div class="hook-pills" id="hook-pills">
+                <span>Real Style Lessons</span>
+                <span>Your Real Closet</span>
+                <span>AI-Verified Elo Duels</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="hook-step-prompt" id="hook-step-prompt">
+            <span id="hook-prompt-label">CLICK OR PRESS NEXT (→) TO REVEAL</span>
+            <span class="hook-step-dots"><i id="hd-1"></i><i id="hd-2"></i><i id="hd-3"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 03: THE ORDER OF THE GOLDEN EYE HERO (CENTERED CREST) ==================== -->
+    <section class="act act--velvet act-hero" id="s1" data-idx="2" data-nav="0">
+      <div class="hero-ambient-bg" aria-hidden="true"></div>
+      <div class="hero-center-halo" aria-hidden="true"></div>
+      <canvas id="embers-canvas" aria-hidden="true"></canvas>
+      <div class="hero-curtain left" aria-hidden="true"></div>
+      <div class="hero-curtain right" aria-hidden="true"></div>
+
+      <div class="act-wrap">
+        <div class="hero-stage hero-stage--centered">
+          <img class="hero-crest" decoding="sync" src="./assets/login-title.webp" alt="AURA: Fit &amp; Clash — The Order of the Golden Eye" />
+        </div>
+      </div>
+
+      <button class="scroll-cue" data-jump="3" type="button">ENTER THE ARCHIVE ↓</button>
+    </section>
+
+    <!-- ==================== PAGE 04: SANCTUM LORE — 3-ACT TRIPTYCH ==================== -->
+    <section class="act act--velvet" id="s2" data-idx="3" data-nav="0">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap lore-wrap">
+        <div class="lore-head-row">
+          <div>
+            <div class="kicker">THE SANCTUM LORE · THREE ACTS</div>
+            <h2 class="h-monument">“Do you know <em>The Order of the Golden Eye?</em>”</h2>
+          </div>
+          <button class="aura-btn aura-btn--crimson" id="btn-open-lore-film" type="button">▶ FULL LORE FILM</button>
+        </div>
+
+        <div class="lore-triptych" id="lore-triptych">
+          <article class="lore-act-card" data-act-clip="./assets/lore-cult.mp4">
+            <div class="lore-act-media">
+              <img decoding="sync" src="./assets/mural-golden-age.webp" alt="Act I — The Golden Age" />
+              <video class="lore-act-video" muted loop playsinline preload="none"></video>
+              <span class="lore-act-badge">ACT I</span>
+            </div>
+            <div class="lore-act-body">
+              <h3>The Golden Age</h3>
+              <p>C.L.O.S.E.T. dressed Hollywood’s icons under the Golden Eye.</p>
+              <button class="lore-clip-btn" type="button">▶ PLAY ACT I</button>
+            </div>
+          </article>
+
+          <article class="lore-act-card" data-act-clip="./assets/lore-fall.mp4">
+            <div class="lore-act-media">
+              <img decoding="sync" src="./assets/mural-fall.webp" alt="Act II — The Fall" />
+              <video class="lore-act-video" muted loop playsinline preload="none"></video>
+              <span class="lore-act-badge">ACT II</span>
+            </div>
+            <div class="lore-act-body">
+              <h3>The Fall</h3>
+              <p>Fast trends shattered the Order — C.L.O.S.E.T. waited in shadow.</p>
+              <button class="lore-clip-btn" type="button">▶ PLAY ACT II</button>
+            </div>
+          </article>
+
+          <article class="lore-act-card" data-act-clip="./assets/lore-comeback.mp4">
+            <div class="lore-act-media">
+              <img decoding="sync" src="./assets/mural-comeback.webp" alt="Act III — The Comeback" />
+              <video class="lore-act-video" muted loop playsinline preload="none"></video>
+              <span class="lore-act-badge">ACT III</span>
+            </div>
+            <div class="lore-act-body">
+              <h3>The Comeback</h3>
+              <p>The Atelier reopens — four divine powers for a new generation.</p>
+              <button class="lore-clip-btn" type="button">▶ PLAY ACT III</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 05: INITIATE OATH CONTRACT (EXACT LOGIN CONTRACT LOOK) ==================== -->
+    <section class="act act--sanctum-gate" id="s3" data-idx="4" data-nav="0">
+      <div class="act-wrap">
+        <div class="oath-act-grid">
+          <div class="oath-copy-col">
+            <div>
+              <div class="kicker">ACT 03 · INITIATION RITUAL</div>
+              <h2 class="h-monument">Sign the Oath. <em>Seal Your Devotion.</em></h2>
+            </div>
+            <div class="hairline-table">
+              <div class="hairline-row"><span class="hairline-idx">01</span><div><h3>Fountain-Pen Canvas</h3><p>Velocity strokes (0.75–1.85px). Try signing directly on the scroll.</p></div></div>
+              <div class="hairline-row"><span class="hairline-idx">02</span><div><h3>Wax Seal Slam</h3><p>Click <strong>SEAL &amp; ENTER</strong> on the parchment to stamp your oath.</p></div></div>
+              <div class="hairline-row"><span class="hairline-idx">03</span><div><h3>Lore = Ownership Rule</h3><p>Establishes server-side <code>wardrobe_items</code> RLS on screen one.</p></div></div>
+            </div>
+          </div>
+
+          <div class="contract-frame" id="oath-frame">
+            <img class="contract-frame-border" decoding="sync" src="./assets/login-panel.webp" alt="" aria-hidden="true" draggable="false" />
+            <div class="contract-sheet" id="oath-parchment">
+              <img class="contract-paper" decoding="sync" src="./assets/contract-paper.webp" alt="" aria-hidden="true" draggable="false" />
+              <div class="contract-copy">
+                <div class="contract-brand">AURA</div>
+                <p class="contract-sub">FIT &amp; CLASH</p>
+                <p class="contract-order">THE SECRET ORDER OF THE GOLDEN EYE</p>
+                <p class="contract-oath">
+                  I solemnly swear to honor silhouette, respect the archive,<br />
+                  and wear only what hangs upon my own rack.<br />
+                  I pledge my eye to the craft, my devotion to the Order,<br />
+                  and my wardrobe to the arena.
+                </p>
+                <p class="contract-bound">Henceforth bound as an Initiate.</p>
+              </div>
+              <div class="contract-sig-area" id="sig-area">
+                <canvas id="oath-canvas" class="contract-sig-canvas" aria-label="Sign your name as an Initiate"></canvas>
+                <span class="contract-sig-hint" id="sig-placeholder">Draw your signature</span>
+                <button type="button" class="contract-sig-clear" id="sig-clear" hidden aria-label="Clear signature">Clear</button>
+              </div>
+              <span class="contract-seal-ring" id="wax-seal-ring" hidden aria-hidden="true"></span>
+              <img class="contract-seal" id="wax-seal-img" hidden decoding="sync" src="./assets/wax-seal.webp" alt="Red Golden Eye wax seal" draggable="false" />
+              <button type="button" class="contract-seal-btn" id="seal-btn" aria-label="Seal and enter AURA"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 06: THE PROBLEM ==================== -->
+    <section class="act act--velvet" id="s4" data-idx="5" data-nav="3">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap">
+        <div>
+          <div class="kicker">ACT 04 · THE PROBLEM</div>
+          <h2 class="h-monument">Fashion apps judge faces.<br /><em>AURA judges the craft.</em></h2>
+        </div>
+
+        <div class="problem-tri">
+          <div class="prob-col prob-col--old">
+            <div class="prob-col-title">CURRENT APPS</div>
+            <div class="prob-item">
+              <span class="prob-mark" aria-hidden="true">×</span>
+              <div><h3>Passive Inspiration</h3><p>Pinterest &amp; TikTok scroll endlessly without teaching how to style your closet.</p></div>
+            </div>
+            <div class="prob-item">
+              <span class="prob-mark" aria-hidden="true">×</span>
+              <div><h3>Face &amp; Clout Bias</h3><p>Social feeds reward faces and followers; avatar games aren’t real clothes.</p></div>
+            </div>
+            <div class="prob-item">
+              <span class="prob-mark" aria-hidden="true">×</span>
+              <div><h3>No Personal Stylist</h3><p>Static closet grids offer no daily outfit guidance, weather check, or voice feedback.</p></div>
+            </div>
+          </div>
+
+          <div class="eye-center-card">
+            <div class="eye-portrait">
+              <img decoding="sync" src="./assets/closeteye.webp" alt="I've seen your outfit, darling — C.L.O.S.E.T. macro eye" />
+            </div>
+            <div class="eye-vs-badge" aria-hidden="true">VS</div>
+          </div>
+
+          <div class="prob-col prob-col--aura">
+            <div class="prob-col-title is-gold">AURA: FIT &amp; CLASH</div>
+            <div class="prob-item">
+              <span class="prob-mark is-plus" aria-hidden="true">+</span>
+              <div><h3>Interactive Atelier</h3><p>2 chapters, 11 visual drills, and 2 mastery exams on real rules.</p></div>
+            </div>
+            <div class="prob-item">
+              <span class="prob-mark is-plus" aria-hidden="true">+</span>
+              <div><h3>AI-Verified Fairness</h3><p>Owned wardrobe pieces, Gemini fit-check, and YuNet head-blur.</p></div>
+            </div>
+            <div class="prob-item">
+              <span class="prob-mark is-plus" aria-hidden="true">+</span>
+              <div><h3>Personal Stylist &amp; Arena</h3><p>Voiced stylist C.L.O.S.E.T. pairs your closet to weather, plus Elo clashes.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 07: FOUR DIVINE POWERS (DARK CENTERPIECE + CLICK TO REVEAL) ==================== -->
+    <section class="act act--powers-dark" id="s5" data-idx="6" data-nav="4">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap">
+        <div class="powers-head">
+          <div class="kicker">ACT 05 · SYSTEM OVERVIEW</div>
+          <h2 class="h-monument">The Four <em>Divine Powers</em></h2>
+        </div>
+
+        <div class="powers-stage" id="powers-stage">
+          <div class="compass-stage">
+            <div class="compass-halo" aria-hidden="true"></div>
+            <img class="compass-rose-img" decoding="sync" src="./assets/stained-glass-full.webp" alt="Four Divine Powers Stained-Glass Rose Window" />
+            <button class="compass-node" data-power="1" type="button" aria-label="1 The Shears"><span>01 SHEARS</span></button>
+            <button class="compass-node" data-power="2" type="button" aria-label="2 The Golden Hanger"><span>02 HANGER</span></button>
+            <button class="compass-node" data-power="3" type="button" aria-label="3 The Scales"><span>03 SCALES</span></button>
+            <button class="compass-node" data-power="4" type="button" aria-label="4 The Crown"><span>04 CROWN</span></button>
+          </div>
+
+          <aside class="powers-reveal-panel" id="powers-reveal-panel" aria-hidden="true">
+            <div class="powers-panel-inner">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <div class="compass-tabs" id="compass-tabs" style="flex:1">
+                  <button class="compass-tab" data-power="1" type="button"><small>01</small><strong>Shears</strong></button>
+                  <button class="compass-tab" data-power="2" type="button"><small>02</small><strong>Hanger</strong></button>
+                  <button class="compass-tab" data-power="3" type="button"><small>03</small><strong>Scales</strong></button>
+                  <button class="compass-tab" data-power="4" type="button"><small>04</small><strong>Crown</strong></button>
+                </div>
+                <button class="aura-btn" id="btn-close-power" style="height:34px;padding:0 11px;font-size:11px" type="button" title="Center stained glass">×</button>
+              </div>
+
+              <div id="compass-spec-panel" style="display:flex;flex-direction:column;gap:10px;transition:opacity 220ms var(--ease-expo)">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+                  <div>
+                    <div id="spec-kicker" style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.16em;color:var(--gold-light)">01 · THE SHEARS (SIGHT)</div>
+                    <h3 id="spec-title" style="margin:2px 0 0;font-family:var(--font-serif);font-size:24px;font-weight:700;color:var(--bone)">Style Academy &amp; Gate</h3>
+                  </div>
+                  <span id="spec-pct" style="font-family:var(--font-mono);font-size:22px;font-weight:700;color:var(--gold-light)">20%</span>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:12px">
+                  <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;color:var(--bone-muted)">WEIGHT</span>
+                  <div class="spec-meter-track"><div class="spec-meter-fill" id="spec-meter-fill" style="width:20%"></div></div>
+                </div>
+
+                <div class="compass-detail-split">
+                  <dl class="spec-table" id="spec-table"></dl>
+
+                  <div class="screen-bezel" style="aspect-ratio:16/10">
+                    <img id="spec-preview-img" decoding="sync" src="./assets/screen-learn_lesson.webp" alt="Live module screen" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="powers-hint" id="powers-hint">CLICK ANY STAINED-GLASS MEDALLION OR PRESS KEYS [1]–[4]</div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 08: STYLE ACADEMY (EXACT APP RAIL/RING/TAG + SWIPE SWAY) ==================== -->
+    <section class="act act--atelier" id="s6" data-idx="7" data-nav="5">
+      <div class="atelier-floor" aria-hidden="true"></div>
+      <div class="act-wrap academy-wrap">
+        <div class="atelier-head-bar">
+          <div class="room-plaque">
+            <small>DIVINE POWER I · THE SHEARS</small>
+            <h2>Learn — Cutting Room &amp; Dye House</h2>
+          </div>
+          <div class="atelier-switch" id="chapter-tabs">
+            <button class="atelier-pill active" data-ch="1" type="button">Ch. I — Cutting Room (6)</button>
+            <button class="atelier-pill" data-ch="2" type="button">Ch. II — Dye House (5)</button>
+          </div>
+        </div>
+
+        <div class="real-rail-stage" id="academy-rail" aria-label="Interactive swinging lesson tags — swipe or sweep cursor across the rail">
+          <div class="real-tags-row" id="learn-rail-ch1">
+            <div class="swing-tag is-done"><div class="swing-tag-card"><b>01</b><span>The Canvas</span><em>DONE</em></div></div>
+            <div class="swing-tag is-now"><div class="swing-tag-card"><b>02</b><span>Thirds</span><em>START</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>03</b><span>The Seam</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>04</b><span>The Break</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>05</b><span>Volume</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>06</b><span>Weight</span><em>+10 XP</em></div></div>
+            <div class="swing-tag is-exam"><div class="swing-tag-card"><b>EXAM</b><span>Synthesis</span><em>4/5 PASS</em></div></div>
+          </div>
+          <div class="real-tags-row ch2" id="learn-rail-ch2" style="display:none">
+            <div class="swing-tag is-now"><div class="swing-tag-card"><b>01</b><span>Neutrals</span><em>START</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>02</b><span>Monochrome</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>03</b><span>Colour Wheel</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>04</b><span>60-30-10 Rule</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>05</b><span>Warm &amp; Cool</span><em>+10 XP</em></div></div>
+            <div class="swing-tag is-exam"><div class="swing-tag-card"><b>EXAM</b><span>Dye Exam</span><em>4/5 PASS</em></div></div>
+          </div>
+        </div>
+
+        <div class="academy-pillars">
+          <div class="academy-pillar">
+            <span class="hairline-idx">01</span>
+            <div><h3>Visual Style Plates</h3><p>+10 AURA per lesson · +90 first-lesson bonus.</p></div>
+          </div>
+          <div class="academy-pillar">
+            <span class="hairline-idx">02</span>
+            <div><h3>Practice Clash</h3><p>Met · Oscars · Runway · Street (3 rewarded daily).</p></div>
+          </div>
+          <div class="academy-pillar">
+            <span class="hairline-idx">03</span>
+            <div><h3>Placement Fast-Track</h3><p>Score 3/3 to skip Chapter I (+100 AURA) &amp; unlock Clash.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 09: CLEAN FIT STUDIO REGENERATION (PAID GEMINI API) ==================== -->
+    <section class="act act--atelier" id="s7" data-idx="8" data-nav="6">
+      <div class="atelier-floor" aria-hidden="true"></div>
+      <div class="act-wrap cv1-wrap">
+        <div class="atelier-head-bar">
+          <div class="room-plaque">
+            <small>DIVINE POWER II · GOLDEN HANGER</small>
+            <h2>Clean Fit Studio Regeneration</h2>
+          </div>
+          <div class="atelier-status-pill">
+            <span>PAID GEMINI IMAGE API</span>
+            <strong id="scan-pct">50%</strong>
+          </div>
+        </div>
+
+        <div class="cv1-layout">
+          <div class="cv1-left-col">
+            <div class="laser-curtain-frame" id="laser-curtain" tabindex="0" role="slider" aria-label="Before and after garment regeneration slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <img class="curtain-img" id="curtain-messy" decoding="sync" src="./assets/messy-tee.webp" alt="Cluttered dorm-floor garment photo" />
+              <div class="curtain-clean-wrap" id="curtain-clean-wrap">
+                <img class="curtain-img" id="curtain-clean" decoding="sync" src="./assets/clean-tee.webp" alt="Studio-regenerated clean garment cutout" />
+              </div>
+              <span class="curtain-label left">RAW UPLOAD</span>
+              <span class="curtain-label right">GEMINI STUDIO</span>
+              <div class="rouge-laser-line" id="rouge-laser-line">
+                <div class="rouge-handle" aria-hidden="true">◀ ▶</div>
+              </div>
+            </div>
+
+            <div class="pair-bar">
+              <div class="atelier-switch pair-switch" id="pair-switch">
+                <button class="atelier-pill active" data-pair="tee" type="button">01 Tee</button>
+                <button class="atelier-pill" data-pair="jacket" type="button">02 Jacket</button>
+                <button class="atelier-pill" data-pair="boots" type="button">03 Boots</button>
+              </div>
+              <span class="pair-meta-tag">gemini-2.5-flash-image</span>
+            </div>
+          </div>
+
+          <div class="cv1-right-col">
+            <div class="cv-step-box" id="cv-step-list">
+              <div class="cv-step lit" data-threshold="15">
+                <span class="cv-step-idx">01</span>
+                <div><h3>Upload Guard &amp; Preserve</h3><p><code>images.py</code> strips EXIF/GPS &amp; keeps real <code>photo_url</code> for Fit-Check.</p></div>
+                <span class="cv-status-tag">GUARD</span>
+              </div>
+              <div class="cv-step lit" data-threshold="45">
+                <span class="cv-step-idx">02</span>
+                <div><h3>Paid Gemini Image API</h3><p><code>gemini-2.5-flash-image</code> regenerates exact 1:1 studio 3:4 garment.</p></div>
+                <span class="cv-status-tag">PAID API</span>
+              </div>
+              <div class="cv-step" data-threshold="75">
+                <span class="cv-step-idx">03</span>
+                <div><h3>Alpha Strip &amp; Auto-Refund</h3><p>Flood-fill removes white backdrop; errors refund the spent coin.</p></div>
+                <span class="cv-status-tag">PNG/WEBP</span>
+              </div>
+            </div>
+
+            <!-- Spinning Burnished Brass Clean Fit Coin / Atelier Jeton -->
+            <div class="jeton-bay">
+              <div class="jeton-well" id="jeton-well" title="Hover to flip · Click to spend">
+                <div class="jeton-coin">
+                  <div class="jeton-face jeton-face--front">
+                    <img decoding="sync" src="./assets/jeton-front.webp" alt="Burnished brass Clean Fit Daily Coin" />
+                  </div>
+                  <div class="jeton-face jeton-face--back">
+                    1 FREE / DAY<br />PAID GEMINI<br />~$0.039/IMG
+                  </div>
+                </div>
+              </div>
+              <div class="jeton-copy">
+                <div class="jeton-kicker">CLEAN FIT COIN · PAID API COST GATE</div>
+                <strong id="jeton-status">1 / 1 Daily Free Coin Ready</strong>
+                <p>1 free regeneration daily (00:00 UTC) + Polar.sh coin packs to sustain paid Gemini billing.</p>
+                <div class="jeton-actions">
+                  <button class="aura-btn aura-btn--solid" id="btn-spend-jeton" type="button">SPEND 1 COIN</button>
+                  <button class="aura-btn" id="btn-reset-jeton" type="button">RESET</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 10: CHEAT VS VERIFIED INSPECTION RACK ==================== -->
+    <section class="act act--velvet" id="s8" data-idx="9" data-nav="6">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
+          <div>
+            <div class="kicker">ACT 08 · AI PIPELINE #2 · BOTH JUDGES</div>
+            <h2 class="h-monument">Inspection Rack <em>Simulator</em></h2>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="aura-btn aura-btn--crimson" id="btn-test-mismatch" type="button">[TEST ARCHIVE MISMATCH]</button>
+            <button class="aura-btn aura-btn--emerald" id="btn-test-verified" type="button">[TEST VERIFIED FIT]</button>
+          </div>
+        </div>
+
+        <div class="rack-sim-grid">
+          <div>
+            <div class="steel-rack-stage">
+              <div class="rack-laser-h" id="rack-laser"></div>
+              <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.14em;color:var(--bone-muted);margin-bottom:9px">
+                <span>INSPECTION RACK · 3 OWNED PIECES</span>
+                <span id="rack-telemetry-badge" style="color:var(--gold-light)">IDLE</span>
+              </div>
+              <div class="steel-bar"></div>
+              <div class="rack-hangers">
+                <article class="rack-item" id="hanger-1">
+                  <img class="rack-item-hook" src="./assets/hanger.webp" alt="" />
+                  <img class="rack-item-garment" src="./assets/garment-05_shirt.webp" alt="Ivory Poplin Shirt" />
+                  <small>#01 · TOP</small>
+                  <strong>Ivory Shirt</strong>
+                  <div class="ink-stamp">FIT-CHECK VERIFIED</div>
+                </article>
+                <article class="rack-item" id="hanger-2">
+                  <img class="rack-item-hook" src="./assets/hanger.webp" alt="" />
+                  <img class="rack-item-garment" src="./assets/garment-04_trousers.webp" alt="Charcoal Tailored Trousers" />
+                  <small>#02 · BOTTOM</small>
+                  <strong>Charcoal Trousers</strong>
+                  <div class="ink-stamp">FIT-CHECK VERIFIED</div>
+                </article>
+                <article class="rack-item" id="hanger-3">
+                  <img class="rack-item-hook" src="./assets/hanger.webp" alt="" />
+                  <img class="rack-item-garment" src="./assets/garment-06_loafers.webp" alt="Brown Leather Loafers" />
+                  <small>#03 · SHOES</small>
+                  <strong>Leather Loafers</strong>
+                  <div class="ink-stamp">FIT-CHECK VERIFIED</div>
+                </article>
+              </div>
+            </div>
+
+            <div class="verdict-drawer" id="verdict-drawer">
+              <div class="verdict-mascot-stage" id="verdict-mascot-stage">
+                <img class="verdict-mascot" id="verdict-mascot-img" decoding="sync" src="./assets/closet-idle.webp" alt="C.L.O.S.E.T. verdict expression" />
+              </div>
+              <div>
+                <div id="verdict-kicker" style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.16em;color:var(--gold-light)">C.L.O.S.E.T. SCAN</div>
+                <div id="verdict-text" style="margin-top:3px;font-family:var(--font-serif);font-style:italic;font-size:15.5px;color:var(--bone)">
+                  Run a test to scan all 3 pieces &amp; trigger YuNet head-blur.
+                </div>
+              </div>
+              <div id="verdict-meta" style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.08em;color:var(--bone-muted);text-align:right;white-space:nowrap">
+                VLM: GEMINI FLASH<br />FALLBACK: FASHIONCLIP
+              </div>
+            </div>
+          </div>
+
+          <div class="selfie-frame" id="selfie-frame">
+            <div class="rack-laser-h" id="selfie-laser"></div>
+            <img decoding="sync" src="./assets/selfie-verified.webp" alt="Submitted Mirror Selfie" />
+            <div class="head-blur-shield" aria-hidden="true"></div>
+            <span class="selfie-hud-tag" id="selfie-tag">MIRROR SELFIE · BLUR QUEUED</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 11: CLASH ARENA (SINGLE THEME ON PLAQUE, CLEAN ARCHED MIRRORS) ==================== -->
+    <section class="act act--atelier" id="s9" data-idx="10" data-nav="8">
+      <div class="atelier-floor" aria-hidden="true"></div>
+      <div class="act-wrap arena-wrap">
+        <div class="arena-head-bar">
+          <div class="arena-head-spacer" aria-hidden="true"></div>
+          <div class="room-plaque room-plaque--theme">
+            <small>CLASH THEME</small>
+            <h2>90s Retro</h2>
+          </div>
+          <div class="arena-head-actions">
+            <button class="pair-btn" id="btn-reset-elo" type="button">RESET</button>
+          </div>
+        </div>
+
+        <div id="arena-mode-duel" class="arena-grid">
+          <article class="contender-col" id="contender-a" data-side="a">
+            <div class="brass-mirror-wrap">
+              <img class="contender-photo" decoding="sync" src="./assets/look-1.webp" alt="Contender A Verified Look" />
+            </div>
+            <div class="contender-info">
+              <div class="contender-label">ENTRY A</div>
+              <h3>Tailored Monochrome</h3>
+              <div class="split-flap-row" id="flap-a">
+                <span class="flap-digit">1</span><span class="flap-digit">0</span><span class="flap-digit">0</span><span class="flap-digit">0</span>
+              </div>
+              <div class="elo-delta" id="delta-a">BASE ELO</div>
+              <button class="leather-vote-btn" type="button">Vote</button>
+            </div>
+          </article>
+
+          <div class="arena-center-hud">
+            <div class="vs-brass-seal" aria-hidden="true">VS</div>
+          </div>
+
+          <article class="contender-col" id="contender-b" data-side="b">
+            <div class="brass-mirror-wrap">
+              <img class="contender-photo" decoding="sync" src="./assets/look-2.webp" alt="Contender B Verified Look" />
+            </div>
+            <div class="contender-info">
+              <div class="contender-label">ENTRY B</div>
+              <h3>Crimson Accent Fit</h3>
+              <div class="split-flap-row" id="flap-b">
+                <span class="flap-digit">1</span><span class="flap-digit">0</span><span class="flap-digit">0</span><span class="flap-digit">0</span>
+              </div>
+              <div class="elo-delta" id="delta-b">BASE ELO</div>
+              <button class="leather-vote-btn" type="button">Vote</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 12: MEET C.L.O.S.E.T. — YOUR PERSONAL STYLIST ==================== -->
+    <section class="act act--velvet" id="s-closet" data-idx="11" data-nav="closet">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap closet-wrap">
+        <div class="closet-head">
+          <div>
+            <div class="kicker">PERSONAL STYLIST · CIRCUIT LORD OF OUTFIT SUPREMACY, ELEGANCE &amp; TASTE</div>
+            <h2 class="h-monument">Meet <em>C.L.O.S.E.T.</em></h2>
+          </div>
+          <button class="aura-btn aura-btn--crimson" id="btn-closet-voice" type="button">▶ HEAR C.L.O.S.E.T.</button>
+        </div>
+
+        <div class="closet-stage-grid">
+          <aside class="closet-spotlight">
+            <div class="closet-spotlight-halo" aria-hidden="true"></div>
+
+            <!-- Real App Button Callout + Interactive Menu Preview -->
+            <div class="closet-button-bar">
+              <div class="closet-button-loc">
+                <small>WHERE TO CALL HIM IN THE APP</small>
+                <span>Left sidebar (desktop) · Center dock (phone)</span>
+              </div>
+              <div class="deck-call-wrap" id="deck-call-wrap">
+                <button type="button" class="deck-closet-call-btn" id="deck-closet-call-btn" aria-haspopup="menu" aria-expanded="false" title="Click to preview C.L.O.S.E.T.'s app menu">
+                  <img src="./assets/robot-button.webp" alt="" width="30" height="30" draggable="false" />
+                  <span>C.L.O.S.E.T.</span>
+                </button>
+                <div class="deck-closet-menu" id="deck-closet-menu" role="menu" aria-label="C.L.O.S.E.T. app menu" hidden>
+                  <div class="deck-menu-group">
+                    <span class="deck-menu-label">Stylist</span>
+                    <div class="deck-menu-grid">
+                      <button type="button" class="deck-menu-item" data-fn-index="0" role="menuitem">Dress me</button>
+                      <button type="button" class="deck-menu-item" data-fn-index="0" role="menuitem">Weather</button>
+                      <button type="button" class="deck-menu-item" data-fn-index="2" role="menuitem">Audit closet</button>
+                      <button type="button" class="deck-menu-item" data-fn-index="3" role="menuitem">Color critic</button>
+                      <button type="button" class="deck-menu-item deck-menu-item--wide" data-fn-index="4" role="menuitem">Style diary</button>
+                    </div>
+                  </div>
+                  <div class="deck-menu-group">
+                    <span class="deck-menu-label">Atelier</span>
+                    <div class="deck-menu-row">
+                      <button type="button" class="deck-menu-item" data-fn-index="5" role="menuitem">Music</button>
+                      <button type="button" class="deck-menu-item" data-fn-index="1" role="menuitem">Voice</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live 3D C.L.O.S.E.T. + Animated Wardrobe Rack (exact web model) -->
+            <div class="closet-3d-stage" id="closet-3d-stage" data-called="0" title="Click C.L.O.S.E.T. to hear him speak">
+              <img class="closet-portrait-fallback" id="closet-fn-img" decoding="sync" src="./assets/closet-guide.webp" alt="C.L.O.S.E.T. 3D personal stylist" />
+            </div>
+
+            <div class="closet-quote-bubble">
+              <small id="closet-fn-tag">01 · WEATHER &amp; DAILY STYLING</small>
+              <p id="closet-fn-quote">“Winter is coming, honey, and the wind is disrespectful. Layer this jacket over your top.”</p>
+            </div>
+          </aside>
+
+          <div class="closet-fn-grid" id="closet-fn-grid" role="tablist" aria-label="C.L.O.S.E.T. functions">
+            <button class="closet-fn-card is-active" type="button" role="tab" aria-selected="true"
+              data-fn-tag="01 · WEATHER &amp; DAILY STYLING"
+              data-fn-img="./assets/closet-guide.webp"
+              data-fn-quote="“Winter is coming, honey, and the wind is disrespectful. Layer this jacket over your top.”">
+              <small>01</small>
+              <h3>Dress Me &amp; Weather</h3>
+              <p>Pulls real outfits from your closet using live Open-Meteo forecasts; flags missing coats or rain shoes.</p>
+            </button>
+
+            <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
+              data-fn-tag="02 · HANDS-FREE VOICE COMMANDS"
+              data-fn-img="./assets/closet-hello.webp"
+              data-fn-quote="“You rang? What's the fashion emergency?”">
+              <small>02</small>
+              <h3>“Hey C.L.O.S.E.T.” Voice</h3>
+              <p>Natural speech commands for mood or color looks, page navigation, and soundtrack.</p>
+            </button>
+
+            <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
+              data-fn-tag="03 · WARDROBE AUDIT &amp; MEMORY"
+              data-fn-img="./assets/closet-curious.webp"
+              data-fn-quote="“One more pair of trousers would unlock 6 outfits — and that jacket misses you.”">
+              <small>03</small>
+              <h3>Audit &amp; Wear Memory</h3>
+              <p>Finds 21-day forgotten items, calls out 3×/week repeats, and spots gaps that unlock the most outfits.</p>
+            </button>
+
+            <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
+              data-fn-tag="04 · COLOR HARMONY CRITIC"
+              data-fn-img="./assets/closet-judging.webp"
+              data-fn-quote="“Tap 2–3 pieces in your wardrobe for a CIELAB color verdict, darling.”">
+              <small>04</small>
+              <h3>CIELAB Color Critic</h3>
+              <p>Scores 2–3 selected pieces on perceptual CIELAB color harmony before you style or enter a Clash.</p>
+            </button>
+
+            <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
+              data-fn-tag="05 · FIT-CHECK JUDGE"
+              data-fn-img="./assets/closet-approving.webp"
+              data-fn-quote="“FIT-CHECK VERIFIED. The archive approves — now go ruin someone's evening.”">
+              <small>05</small>
+              <h3>Fit-Check Judge</h3>
+              <p>Verifies mirror selfies against owned rack pieces, flags mismatches, and enforces fair Clash entries.</p>
+            </button>
+
+            <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
+              data-fn-tag="06 · ATELIER DJ &amp; MOOD"
+              data-fn-img="./assets/closet-proud.webp"
+              data-fn-quote="“New tempo, darling. A proper runway demands a proper beat.”">
+              <small>06</small>
+              <h3>Atelier DJ &amp; Modes</h3>
+              <p>Cycles runway music tracks and unlocks Fashion Week &amp; midnight looks.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 13: LIVING 4-LAYER ARCHITECTURE MACHINE ==================== -->
+    <section class="act act--velvet" id="s11" data-idx="12" data-nav="10">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
+          <div>
+            <div class="kicker">ACT 10 · 4-LAYER ENGINE</div>
+            <h2 class="h-monument">Architecture &amp; <em>Engineering Craft</em></h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap" id="machine-trace-btns">
+            <button class="aura-btn aura-btn--crimson active" data-trace="upload" style="height:30px;padding:0 12px;font-size:9px" type="button">REGENERATE</button>
+            <button class="aura-btn" data-trace="verify" style="height:30px;padding:0 12px;font-size:9px" type="button">FIT-CHECK</button>
+            <button class="aura-btn" data-trace="vote" style="height:30px;padding:0 12px;font-size:9px" type="button">ELO VOTE</button>
+          </div>
+        </div>
+
+        <div class="machine-stage" id="machine-stage">
+          <article class="machine-node is-active" data-layer="0">
+            <div class="machine-node-top"><small>LAYER 01</small><span class="machine-led" id="led-0">ACTIVE</span></div>
+            <h3>Browser</h3>
+            <ul>
+              <li>Vanilla JS · Vite</li>
+              <li>GSAP · Three.js 3D</li>
+              <li>Idiomorph DOM diff</li>
+            </ul>
+            <div class="machine-node-foot" id="mfoot-0">POST /items/tidy-image</div>
+          </article>
+
+          <div class="machine-pipe" id="pipe-0" aria-hidden="true"><span class="pipe-pulse"></span></div>
+
+          <article class="machine-node" data-layer="1">
+            <div class="machine-node-top"><small>LAYER 02</small><span class="machine-led" id="led-1">READY</span></div>
+            <h3>FastAPI</h3>
+            <ul>
+              <li>Python 50.2%</li>
+              <li>JWT &amp; Clean Fit Coins</li>
+              <li>Render Docker</li>
+            </ul>
+            <div class="machine-node-foot" id="mfoot-1">images.py + COIN GATE</div>
+          </article>
+
+          <div class="machine-pipe" id="pipe-1" aria-hidden="true"><span class="pipe-pulse"></span></div>
+
+          <article class="machine-node" data-layer="2">
+            <div class="machine-node-top"><small>LAYER 03</small><span class="machine-led" id="led-2">READY</span></div>
+            <h3>AI Vision</h3>
+            <ul>
+              <li>Paid Gemini Image API</li>
+              <li>Gemini Flash + Groq</li>
+              <li>Flood-fill · YuNet blur</li>
+            </ul>
+            <div class="machine-node-foot" id="mfoot-2">gemini-2.5-flash-image</div>
+          </article>
+
+          <div class="machine-pipe" id="pipe-2" aria-hidden="true"><span class="pipe-pulse"></span></div>
+
+          <article class="machine-node" data-layer="3">
+            <div class="machine-node-top"><small>LAYER 04</small><span class="machine-led" id="led-3">READY</span></div>
+            <h3>Supabase</h3>
+            <ul>
+              <li>Postgres + RLS</li>
+              <li>Security-definer SQL</li>
+              <li>pg_cron 60s settle</li>
+            </ul>
+            <div class="machine-node-foot" id="mfoot-3">STORAGE + wardrobe_items</div>
+          </article>
+        </div>
+
+        <div class="machine-trace-bar">
+          <span id="machine-trace-text">REGENERATE · LAYER 01 BROWSER — Streams uploaded garment photo with JWT.</span>
+          <span style="color:var(--bone-muted);font-size:9.5px">CLICK NODE TO PULSE</span>
+        </div>
+
+        <div class="machine-pillars">
+          <div class="machine-pillar">
+            <h3>Zero-Trust SQL</h3>
+            <div class="machine-pillar-list">
+              <div class="machine-pillar-row"><span>01</span><div>Server owns votes, Elo, XP, Clean Fit Coins, and wardrobe RLS.</div></div>
+              <div class="machine-pillar-row"><span>02</span><div><code>pg_cron</code> opens voting &amp; settles every 60s.</div></div>
+            </div>
+          </div>
+
+          <div class="machine-pillar">
+            <h3>Resilient Paid + Optional AI</h3>
+            <div class="machine-pillar-list">
+              <div class="machine-pillar-row"><span>01</span><div>Paid Gemini Image API regenerates clothes; errors auto-refund the coin.</div></div>
+              <div class="machine-pillar-row"><span>02</span><div>Groq + ONNX fallback: AI outage never blocks a wardrobe upload.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 14: CODEBASE PROOF (BALANCED WITHOUT SCOPE/CRAFT ROW) ==================== -->
+    <section class="act act--velvet" id="s12" data-idx="13" data-nav="10">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap proof-wrap">
+        <div class="proof-head">
+          <div>
+            <div class="kicker">ACT 11 · CODEBASE PROOF</div>
+            <h2 class="h-monument">From Mockups to <em>Living Atelier</em></h2>
+          </div>
+          <div class="proof-badge">PASSES &ge; 50% PYTHON</div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <strong>50.2%</strong>
+            <span>Python (953 KB)</span>
+            <p class="kpi-desc">FastAPI backend, AI vision pipelines &amp; mirrored SQL rules.</p>
+          </div>
+          <div class="kpi-cell">
+            <strong>851</strong>
+            <span>Pytest Tests</span>
+            <p class="kpi-desc">Automated API, SQL rule parity, AI fallback &amp; perf regression suite.</p>
+          </div>
+          <div class="kpi-cell">
+            <strong>60s</strong>
+            <span>pg_cron Cycle</span>
+            <p class="kpi-desc">Opens voting &amp; settles expired Clash Elo deadlines automatically.</p>
+          </div>
+          <div class="kpi-cell">
+            <strong>ONNX</strong>
+            <span>Benchmark &amp; Runtime Opt.</span>
+            <p class="kpi-desc">Zero-Torch ONNX runtime, JWT AuthCache, Gzip, 7d cache &amp; 1-pass encode.</p>
+          </div>
+        </div>
+
+        <div class="lang-bar">
+          <div class="lang-seg lang-py">Python 50.2%</div>
+          <div class="lang-seg lang-js">JS 31.0%</div>
+          <div class="lang-seg lang-css">CSS 18.8%</div>
+        </div>
+
+        <div class="marquee-viewport" aria-label="Live AURA application lookbook">
+          <div class="marquee-track">
+            <div class="marquee-shot"><img src="./assets/screen-learn.webp" alt="Learn room" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-learn_lesson.webp" alt="Lesson plate" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-wardrobe.webp" alt="My Wardrobe" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-verify.webp" alt="Outfit Verification" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-clash.webp" alt="Clash duel" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-leaderboard.webp" alt="Elo Leaderboard" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-learn.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-learn_lesson.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-wardrobe.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-verify.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-clash.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-leaderboard.webp" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 15: GROUP 18 & LIVE DEMO ==================== -->
+    <section class="act act--velvet" id="s13" data-idx="14" data-nav="12">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="hero-curtain left" style="opacity:0.78" aria-hidden="true"></div>
+      <div class="hero-curtain right" style="opacity:0.78" aria-hidden="true"></div>
+
+      <div class="act-wrap finale-wrap">
+        <div class="finale-head">
+          <div>
+            <div class="kicker">GROUP 18</div>
+            <h2 class="h-monument">Live <em>Demo</em></h2>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="aura-btn aura-btn--emerald" id="btn-finale-portal" type="button">[LIVE PORTAL · L]</button>
+            <button class="aura-btn aura-btn--crimson" id="btn-finale-poster" type="button">[MOVIE POSTER]</button>
+          </div>
+        </div>
+
+        <div class="finale-grid">
+          <div class="crew-list">
+            <article class="crew-row">
+              <h3>Kentrich</h3>
+              <div class="crew-tags">
+                <span>Testing</span>
+                <span>Sound</span>
+                <span>Debug</span>
+              </div>
+            </article>
+
+            <article class="crew-row">
+              <h3>Richie</h3>
+              <div class="crew-tags">
+                <span>Dataset</span>
+                <span>Regenerate AI</span>
+                <span>Debug</span>
+              </div>
+            </article>
+
+            <article class="crew-row">
+              <h3>Kay</h3>
+              <div class="crew-tags">
+                <span>Full-Stack</span>
+                <span>Design</span>
+                <span>3D Model</span>
+                <span>Concept</span>
+                <span>Animation</span>
+                <span>Music</span>
+                <span>Debug</span>
+              </div>
+            </article>
+          </div>
+
+          <aside class="demo-card" aria-label="Live AURA App QR Code">
+            <div class="demo-card-copy">
+              <h3>Enter the <em>Clash</em></h3>
+              <a class="aura-btn aura-btn--crimson" href="https://aura-fit-clash.onrender.com" target="_blank" rel="noopener">
+                aura-fit-clash.onrender.com ↗
+              </a>
+            </div>
+            <div class="vip-qr demo-qr" id="vip-qr" aria-label="Scannable QR code for aura-fit-clash.onrender.com">
+              <img decoding="sync" src="./assets/aura-qr.webp" alt="QR code for aura-fit-clash.onrender.com" />
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 16: FUTURE ROADMAP (ACHIEVEMENTS & AR OUTFIT TRY-ON) ==================== -->
+    <section class="act act--velvet" id="s10" data-idx="15" data-nav="9">
+      <div class="velvet-specks" aria-hidden="true"></div>
+      <div class="act-wrap future-wrap">
+        <div class="future-head">
+          <div>
+            <div class="kicker">FUTURE ROADMAP · NICE TO HAVE</div>
+            <h2 class="h-monument">What’s Next for <em>AURA</em></h2>
+          </div>
+          <div class="proof-badge">PLANNED POST-LAUNCH</div>
+        </div>
+
+        <div class="future-grid">
+          <!-- Pillar 01: Achievements & Winner's Cabinet -->
+          <article class="future-card">
+            <div class="future-card-head">
+              <div>
+                <small>01 · ACHIEVEMENTS &amp; MILESTONES</small>
+                <h3>Achievements &amp; Trophy Cabinet</h3>
+              </div>
+              <div class="future-mini-switch">
+                <button class="aura-btn aura-btn--crimson active" id="btn-show-tray" type="button">MEDALS</button>
+                <button class="aura-btn" id="btn-show-cab" type="button">CABINET</button>
+              </div>
+            </div>
+
+            <div class="future-visual-slot">
+              <div class="velvet-tray-stage" id="view-velvet-tray">
+                <div class="tray-medals-grid" id="badges-grid">
+                  <article class="medal-slot">
+                    <img decoding="sync" src="./assets/badge-giant-killer.webp" alt="Giant Killer achievement medal" />
+                    <strong>Giant Killer</strong><small>+200 Upset</small>
+                  </article>
+                  <article class="medal-slot">
+                    <img decoding="sync" src="./assets/badge-landslide.webp" alt="Landslide achievement medal" />
+                    <strong>Landslide</strong><small>&ge; 80% Win</small>
+                  </article>
+                  <article class="medal-slot">
+                    <img decoding="sync" src="./assets/badge-blue-steel.webp" alt="Blue Steel achievement medal" />
+                    <strong>Blue Steel</strong><small>5 Mirror Fits</small>
+                  </article>
+                  <article class="medal-slot">
+                    <img decoding="sync" src="./assets/badge-new-look.webp" alt="The New Look achievement medal" />
+                    <strong>The New Look</strong><small>Ch. I &amp; II</small>
+                  </article>
+                  <article class="medal-slot">
+                    <img decoding="sync" src="./assets/badge-september-eye.webp" alt="The September Eye achievement medal" />
+                    <strong>September Eye</strong><small>90% Taste</small>
+                  </article>
+                  <article class="medal-slot">
+                    <img decoding="sync" src="./assets/badge-closet-fav.webp" alt="C.L.O.S.E.T. Favorite achievement medal" />
+                    <strong>C.L.O.S.E.T. Fav</strong><small>0 Mismatches</small>
+                  </article>
+                </div>
+              </div>
+
+              <div class="winners-cabinet-stage" id="view-winners-cab" style="display:none">
+                <div class="cab-niche"><img src="./assets/win-trophy.webp" alt="Autumn Noir Trophy" /><span>Autumn Noir</span></div>
+                <div class="cab-niche"><img src="./assets/seal-gold.webp" alt="7-Day Gold Seal" /><span>7-Day Streak</span></div>
+                <div class="cab-niche"><img src="./assets/diary-book.webp" alt="Fit Diary" /><span>Fit Diary</span></div>
+                <div class="cab-niche"><img src="./assets/win-trophy.webp" style="opacity:0.35" alt="Slot 4 Open" /><span>Slot 4 Open</span></div>
+              </div>
+            </div>
+
+            <ul class="future-points">
+              <li>Unlockable medals for Clash upsets, Taste Match accuracy, and daily streak seals.</li>
+              <li>Personal Winner’s Cabinet &amp; profile shelf to display earned seasonal trophies.</li>
+            </ul>
+          </article>
+
+          <!-- Pillar 02: AR Outfit Try-On -->
+          <article class="future-card">
+            <div class="future-card-head">
+              <div>
+                <small>02 · AUGMENTED REALITY</small>
+                <h3>AR Outfit Try-On</h3>
+              </div>
+              <span class="future-tag">AR MIRROR CONCEPT</span>
+            </div>
+
+            <div class="future-visual-slot ar-tryon-stage">
+              <div class="ar-mirror-box" id="ar-mirror-box">
+                <img class="ar-mirror-photo" id="ar-mirror-img" decoding="sync" src="./assets/look-1.webp" alt="AR outfit try-on mirror preview" />
+                <img class="ar-mirror-arch" src="./assets/mirror-frame.webp" alt="" aria-hidden="true" />
+                <div class="ar-reticles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <div class="ar-scan-line" id="ar-scan-line" aria-hidden="true"></div>
+                <div class="ar-hud-chip" id="ar-hud-chip">AR TRACKING · TAILORED NOIR</div>
+              </div>
+
+              <div class="ar-controls">
+                <div class="ar-controls-label">TAP TO TRY FROM YOUR CLOSET</div>
+                <button type="button" class="ar-fit-btn is-active" data-ar-img="./assets/look-1.webp" data-ar-hud="AR TRACKING · TAILORED NOIR">
+                  <img src="./assets/garment-04_trousers.webp" alt="" />
+                  <div>
+                    <strong>Tailored Noir Fit</strong>
+                    <span>Knit Cardigan · Pleated Trousers</span>
+                  </div>
+                </button>
+                <button type="button" class="ar-fit-btn" data-ar-img="./assets/look-2.webp" data-ar-hud="AR TRACKING · ROUGE EVENING">
+                  <img src="./assets/garment-01_blazer.webp" alt="" />
+                  <div>
+                    <strong>Rouge Evening Fit</strong>
+                    <span>Crimson Top · Wide Denim</span>
+                  </div>
+                </button>
+                <div class="ar-meta-strip">
+                  <span>BODY POSE MESH</span>
+                  <span>STUDIO CUTOUTS</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="future-points">
+              <li>Preview clean studio garments from your own digital wardrobe onto your live camera mirror.</li>
+              <li>Check silhouette proportions and color pairing in AR before getting dressed or entering a Clash.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SECRET JUDGE LENS: VISION MODE (Key V — Dr. Ling Lo) ==================== -->
+  <aside class="judge-lens judge-lens--vision" id="lens-vision" aria-hidden="true">
+    <div class="lens-head">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;color:#ff8690">JUDGE LENS · VISION X-RAY (PRESS V TO DISMISS)</div>
+        <h2 style="margin:4px 0 0;font-family:var(--font-serif);font-size:26px">Paid Gemini Studio Regeneration &amp; CV Stack — Dr. Ling Lo</h2>
+      </div>
+      <button class="aura-btn aura-btn--crimson" id="close-lens-v" type="button">CLOSE [V]</button>
+    </div>
+    <div class="lens-grid">
+      <article class="lens-card">
+        <small>STAGE 01 · GARMENT REGENERATION</small>
+        <h3>Paid Gemini Image API</h3>
+        <ul>
+          <li><code>tidy_image.py</code> calls paid <code>gemini-2.5-flash-image</code> (~$0.039/img)</li>
+          <li>Strict 1:1 preservation prompt (<code>temp 0.15</code>, 3:4) + border flood-fill alpha strip</li>
+          <li>Auto-fallback to <code>gemini-3.1-flash-image-preview</code>; errors refund Clean Fit Coin</li>
+        </ul>
+      </article>
+      <article class="lens-card">
+        <small>STAGE 02 · PRIVACY &amp; CUTOUTS</small>
+        <h3>OpenCV · YuNet · Cutout</h3>
+        <ul>
+          <li><code>images.py</code> decodes &lt;8 MB JPEG/PNG/WebP &amp; strips EXIF/GPS</li>
+          <li><code>blur_heads.py</code> (YuNet ONNX) masks faces before Clash voting</li>
+          <li>Original real photo kept in <code>photo_url</code> for Fit Authenticator checks</li>
+        </ul>
+      </article>
+      <article class="lens-card">
+        <small>STAGE 03 · FIT-CHECK &amp; RESILIENCE</small>
+        <h3>Gemini Flash + Coin Cost Gate</h3>
+        <ul>
+          <li>Multi-image fit-check verifies mirror selfie against 2–6 owned pieces</li>
+          <li>Clean Fit Coins: 1 free/day + Polar.sh packs fund paid Gemini billing</li>
+          <li>Groq + FashionCLIP ONNX fallback: an outage never blocks an upload</li>
+        </ul>
+      </article>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;color:var(--bone-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>ACTIVE ACT: <strong id="lens-v-sec" style="color:#ff8690">01</strong></span>
+      <span>PAID GEMINI IMAGE API → FLOOD-FILL ALPHA → CLEAN FIT COINS → GEMINI FLASH + YUNET BLUR</span>
+    </div>
+  </aside>
+
+  <!-- ==================== SECRET JUDGE LENS: SYSTEMS MODE (Key S — Prof. Min-Chun Hu) ==================== -->
+  <aside class="judge-lens judge-lens--systems" id="lens-systems" aria-hidden="true">
+    <div class="lens-head">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;color:var(--gold-light)">JUDGE LENS · SYSTEMS &amp; SPORTS X-RAY (PRESS S TO DISMISS)</div>
+        <h2 style="margin:4px 0 0;font-family:var(--font-serif);font-size:26px">Relational Integrity &amp; Atomic Elo — Prof. Min-Chun Hu</h2>
+      </div>
+      <button class="aura-btn" id="close-lens-s" type="button">CLOSE [S]</button>
+    </div>
+    <div class="lens-grid">
+      <article class="lens-card">
+        <small>RELATIONAL SCHEMA &amp; OWNERSHIP</small>
+        <h3>Zero-Trust SQL Boundaries</h3>
+        <ul>
+          <li><code>wardrobe_items</code> ownership verified server-side via Postgres RLS + JWT</li>
+          <li><code>CHECK (entry_a &lt; entry_b)</code> guarantees canonical unordered pair deduplication</li>
+          <li><code>aura_save_outfit()</code> enforces 2–6 owned pieces (Dress = top + bottom)</li>
+        </ul>
+      </article>
+      <article class="lens-card">
+        <small>COMPETITIVE TELEMETRY</small>
+        <h3>Atomic Zero-Sum Elo</h3>
+        <ul>
+          <li><code>aura_cast_vote()</code> runs inside one atomic transaction (banker rounding)</li>
+          <li>Leaderboard qualification gate: <code>&ge; 5</code> settled matches</li>
+          <li>Taste Match % calibrates at <code>&ge; 20</code> votes; 7-day auto-reset Vote History</li>
+        </ul>
+      </article>
+      <article class="lens-card">
+        <small>DEADLINE SETTLEMENT &amp; PARITY</small>
+        <h3>60s Scheduler + 813 Pytest</h3>
+        <ul>
+          <li><code>pg_cron</code> / APScheduler ticks every 60s to open voting &amp; settle deadlines</li>
+          <li><code>server/aura/rules.py</code> mirrors every SQL constant for simulation &amp; audit</li>
+          <li>50.2% Python FastAPI · 813 passing pytest tests · Single Render Docker</li>
+        </ul>
+      </article>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;color:var(--bone-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <span>ACTIVE ACT: <strong id="lens-s-sec" style="color:var(--gold-light)">01</strong></span>
+      <span>FASTAPI · POSTGRES SECURITY DEFINER + RLS · PG_CRON 60S · 813 PYTEST</span>
+    </div>
+  </aside>
+
+  <!-- ==================== ZERO ALT-TABBING LIVE DEMO PORTAL (Key L) ==================== -->
+  <aside class="live-portal" id="live-portal" aria-label="Live AURA Mobile Demo Portal">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--sanctum-line);padding-bottom:10px">
+      <div>
+        <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;color:var(--gold-light)">ZERO ALT-TAB LIVE PORTAL</div>
+        <strong style="font-family:var(--font-serif);font-size:17px">aura-fit-clash.onrender.com</strong>
+      </div>
+      <div style="display:flex;gap:6px">
+        <a class="aura-btn aura-btn--crimson" href="https://aura-fit-clash.onrender.com" target="_blank" rel="noopener" style="height:28px;padding:0 10px;font-size:9.5px">NEW TAB ↗</a>
+        <button class="aura-btn" id="close-portal" type="button" style="height:28px;padding:0 10px;font-size:9.5px">CLOSE [L]</button>
+      </div>
+    </div>
+    <div class="portal-device">
+      <iframe id="portal-iframe" title="Live AURA Fit and Clash Application" data-src="https://aura-fit-clash.onrender.com" loading="lazy"></iframe>
+    </div>
+    <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;color:var(--bone-muted);display:flex;justify-content:space-between">
+      <span>PORTRAIT 390PX VIEWPORT</span>
+      <span>PRESS [L] OR [ESC] TO DISMISS</span>
+    </div>
+  </aside>
+
+  <!-- ==================== FULL LORE FILM LIGHTBOX ==================== -->
+  <div class="poster-modal" id="lore-modal" role="dialog" aria-modal="true" aria-label="The Order of the Golden Eye — Full Lore Film">
+    <div class="lore-modal-box">
+      <video id="lore-full-video" src="./assets/lore.mp4" poster="./assets/mural-golden-age.webp" controls playsinline preload="metadata"></video>
+      <div class="lore-modal-bar">
+        <span class="lore-modal-title">THE ORDER OF THE GOLDEN EYE · FULL LORE FILM</span>
+        <div class="lore-modal-actions">
+          <button class="aura-btn aura-btn--crimson" id="lore-modal-play" type="button">❚❚ PAUSE</button>
+          <button class="aura-btn" id="lore-modal-mute" type="button">MUTE</button>
+          <button class="aura-btn" id="close-lore-modal" type="button">CLOSE [ESC]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FILM & OFFICIAL MOVIE POSTER LIGHTBOX ==================== -->
+  <div class="poster-modal" id="poster-modal" role="dialog" aria-modal="true" aria-label="Enlarged Film Poster">
+    <div class="poster-modal-box">
+      <div class="poster-modal-frame">
+        <img id="poster-modal-img" src="./assets/poster-cover.webp" alt="AURA: Fit &amp; Clash Official Movie Poster" />
+      </div>
+      <div class="poster-modal-bar">
+        <span class="poster-modal-title" id="poster-modal-title">THE SECRET ORDER OF THE GOLDEN EYE · DECEMBER 27 · DELTA A-10</span>
+        <div class="poster-modal-actions">
+          <div class="poster-modal-nav" id="poster-modal-nav" hidden>
+            <button class="aura-btn" id="poster-prev" type="button" aria-label="Previous poster">←</button>
+            <span class="poster-modal-count" id="poster-modal-count">01 / 12</span>
+            <button class="aura-btn" id="poster-next" type="button" aria-label="Next poster">→</button>
+          </div>
+          <button class="aura-btn" id="close-poster" type="button">CLOSE [ESC]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./deck.js" defer></script>
+  <script type="module" src="./closet3d-stage.js"></script>
+</body>
+</html>
