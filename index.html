@@ -25,6 +25,7 @@
   <audio id="audio-summons" src="./assets/summons.mp3" preload="metadata"></audio>
   <audio id="atelier-bgm" src="./assets/atelier-music.m4a" loop preload="none"></audio>
   <audio id="closet-quip-audio" src="./assets/darling-im-closet.mp3" preload="none"></audio>
+  <audio id="weather-voice-audio" src="./assets/weather/weather_cold_ok.mp3" preload="none"></audio>
   <audio id="sfx-stamp" src="./assets/sfx-stamp.wav" preload="none"></audio>
   <audio id="sfx-laser" src="./assets/sfx-laser.wav" preload="none"></audio>
   <audio id="sfx-crown" src="./assets/sfx-crown.wav" preload="none"></audio>
@@ -346,7 +347,7 @@
             <div class="prob-col-title is-gold">AURA: FIT &amp; CLASH</div>
             <div class="prob-item">
               <span class="prob-mark is-plus" aria-hidden="true">+</span>
-              <div><h3>Interactive Atelier</h3><p>2 chapters, 11 visual drills, and 2 mastery exams on real rules.</p></div>
+              <div><h3>Interactive Atelier</h3><p>3 chapters, 17 visual drills, and 3 mastery exams on real rules.</p></div>
             </div>
             <div class="prob-item">
               <span class="prob-mark is-plus" aria-hidden="true">+</span>
@@ -429,11 +430,12 @@
         <div class="atelier-head-bar">
           <div class="room-plaque">
             <small>DIVINE POWER I · THE SHEARS</small>
-            <h2>Learn — Cutting Room &amp; Dye House</h2>
+            <h2>Learn — Cutting Room, Dye House &amp; Textile Mill</h2>
           </div>
           <div class="atelier-switch" id="chapter-tabs">
             <button class="atelier-pill active" data-ch="1" type="button">Ch. I — Cutting Room (6)</button>
             <button class="atelier-pill" data-ch="2" type="button">Ch. II — Dye House (5)</button>
+            <button class="atelier-pill" data-ch="3" type="button">Ch. III — Textile Mill (6)</button>
           </div>
         </div>
 
@@ -455,6 +457,15 @@
             <div class="swing-tag"><div class="swing-tag-card"><b>05</b><span>Warm &amp; Cool</span><em>+10 XP</em></div></div>
             <div class="swing-tag is-exam"><div class="swing-tag-card"><b>EXAM</b><span>Dye Exam</span><em>4/5 PASS</em></div></div>
           </div>
+          <div class="real-tags-row ch3" id="learn-rail-ch3" style="display:none">
+            <div class="swing-tag is-now"><div class="swing-tag-card"><b>01</b><span>Stiff vs. Fluid</span><em>START</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>02</b><span>Weave &amp; Shine</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>03</b><span>Knit Gauge</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>04</b><span>Season Weight</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>05</b><span>Collars &amp; Necks</span><em>+10 XP</em></div></div>
+            <div class="swing-tag"><div class="swing-tag-card"><b>06</b><span>Layered Hems</span><em>+10 XP</em></div></div>
+            <div class="swing-tag is-exam"><div class="swing-tag-card"><b>EXAM</b><span>Textile Exam</span><em>4/5 PASS</em></div></div>
+          </div>
         </div>
 
         <div class="academy-pillars">
@@ -464,11 +475,7 @@
           </div>
           <div class="academy-pillar">
             <span class="hairline-idx">02</span>
-            <div><h3>Practice Clash</h3><p>Met · Oscars · Runway · Street (3 rewarded daily).</p></div>
-          </div>
-          <div class="academy-pillar">
-            <span class="hairline-idx">03</span>
-            <div><h3>Placement Fast-Track</h3><p>Score 3/3 to skip Chapter I (+100 AURA) &amp; unlock Clash.</p></div>
+            <div><h3>Practice Lesson</h3><p>Appears only when you get an answer wrong, drilling weak spots until you nail them.</p></div>
           </div>
         </div>
       </div>
@@ -527,7 +534,7 @@
               </div>
               <div class="cv-step" data-threshold="75">
                 <span class="cv-step-idx">03</span>
-                <div><h3>Alpha Strip &amp; Auto-Refund</h3><p>Flood-fill removes white backdrop; errors refund the spent coin.</p></div>
+                <div><h3>Curtain Reveal &amp; Auto-Refund</h3><p>Flood-fill strips backdrop; velvet curtain parts to reveal tight cutout; errors refund coin.</p></div>
                 <span class="cv-status-tag">PNG/WEBP</span>
               </div>
             </div>
@@ -579,7 +586,7 @@
             <div class="steel-rack-stage">
               <div class="rack-laser-h" id="rack-laser"></div>
               <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.14em;color:var(--bone-muted);margin-bottom:9px">
-                <span>INSPECTION RACK · 3 OWNED PIECES</span>
+                <span>INSPECTION RACK · UP TO 10 OWNED PIECES (CLASH OR DIARY)</span>
                 <span id="rack-telemetry-badge" style="color:var(--gold-light)">IDLE</span>
               </div>
               <div class="steel-bar"></div>
@@ -718,11 +725,12 @@
                   <div class="deck-menu-group">
                     <span class="deck-menu-label">Stylist</span>
                     <div class="deck-menu-grid">
-                      <button type="button" class="deck-menu-item" data-fn-index="0" role="menuitem">Dress me</button>
-                      <button type="button" class="deck-menu-item" data-fn-index="0" role="menuitem">Weather</button>
+                      <button type="button" class="deck-menu-item deck-menu-item--pop" data-fn-index="0" data-open-modal="dress" role="menuitem">Dress me</button>
+                      <button type="button" class="deck-menu-item deck-menu-item--pop" data-fn-index="0" data-open-modal="weather" role="menuitem">Weather</button>
                       <button type="button" class="deck-menu-item" data-fn-index="2" role="menuitem">Audit closet</button>
                       <button type="button" class="deck-menu-item" data-fn-index="3" role="menuitem">Color critic</button>
-                      <button type="button" class="deck-menu-item deck-menu-item--wide" data-fn-index="4" role="menuitem">Style diary</button>
+                      <button type="button" class="deck-menu-item" data-fn-index="2" data-custom-tag="03 · WEEKLY STYLE DIARY" data-custom-quote="“Every daily mirror shot binds into your flippable Weekly Style Diary book.”" role="menuitem">Style diary</button>
+                      <button type="button" class="deck-menu-item" data-fn-index="2" data-custom-tag="03 · DAILY STREAK SEAL" data-custom-quote="“Day 3 kept, darling. Snap today’s fit to keep your wax seal glowing.”" role="menuitem">Streak · 3</button>
                     </div>
                   </div>
                   <div class="deck-menu-group">
@@ -748,14 +756,20 @@
           </aside>
 
           <div class="closet-fn-grid" id="closet-fn-grid" role="tablist" aria-label="C.L.O.S.E.T. functions">
-            <button class="closet-fn-card is-active" type="button" role="tab" aria-selected="true"
-              data-fn-tag="01 · WEATHER &amp; DAILY STYLING"
+            <article class="closet-fn-card is-active" role="tab" tabindex="0" aria-selected="true"
+              data-fn-tag="01 · WEATHER &amp; DRESS ME BOARDS"
               data-fn-img="./assets/closet-guide.webp"
               data-fn-quote="“Winter is coming, honey, and the wind is disrespectful. Layer this jacket over your top.”">
-              <small>01</small>
+              <div class="closet-fn-head">
+                <small>01</small>
+                <div class="closet-pop-row">
+                  <button type="button" class="closet-pop-chip" data-open-modal="dress">↗ Dress Me</button>
+                  <button type="button" class="closet-pop-chip" data-open-modal="weather">↗ Weather</button>
+                </div>
+              </div>
               <h3>Dress Me &amp; Weather</h3>
-              <p>Pulls real outfits from your closet using live Open-Meteo forecasts; flags missing coats or rain shoes.</p>
-            </button>
+              <p>Lock/shuffle leather Dress Me board (up to 8 pcs), 12-icon voiced Weather board &amp; one-tap Wear-to-Verify.</p>
+            </article>
 
             <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
               data-fn-tag="02 · HANDS-FREE VOICE COMMANDS"
@@ -767,12 +781,12 @@
             </button>
 
             <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
-              data-fn-tag="03 · WARDROBE AUDIT &amp; MEMORY"
+              data-fn-tag="03 · AUDIT, STYLE DIARY &amp; STREAK"
               data-fn-img="./assets/closet-curious.webp"
-              data-fn-quote="“One more pair of trousers would unlock 6 outfits — and that jacket misses you.”">
+              data-fn-quote="“One more pair of trousers would unlock 6 outfits — and your Weekly Style Diary awaits.”">
               <small>03</small>
-              <h3>Audit &amp; Wear Memory</h3>
-              <p>Finds 21-day forgotten items, calls out 3×/week repeats, and spots gaps that unlock the most outfits.</p>
+              <h3>Audit, Diary &amp; Streak</h3>
+              <p>Flags 21-day forgotten items &amp; gaps, plus the flippable Weekly Style Diary book &amp; daily Streak seal.</p>
             </button>
 
             <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
@@ -781,25 +795,25 @@
               data-fn-quote="“Tap 2–3 pieces in your wardrobe for a CIELAB color verdict, darling.”">
               <small>04</small>
               <h3>CIELAB Color Critic</h3>
-              <p>Scores 2–3 selected pieces on perceptual CIELAB color harmony before you style or enter a Clash.</p>
+              <p>Scores 2–3 selected pieces on perceptual CIELAB harmony with swap tips &amp; Wear-to-Verify handoff.</p>
             </button>
 
             <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
-              data-fn-tag="05 · FIT-CHECK JUDGE"
+              data-fn-tag="05 · 4-ACT COACH &amp; FIT-CHECK"
               data-fn-img="./assets/closet-approving.webp"
               data-fn-quote="“FIT-CHECK VERIFIED. The archive approves — now go ruin someone's evening.”">
               <small>05</small>
-              <h3>Fit-Check Judge</h3>
-              <p>Verifies mirror selfies against owned rack pieces, flags mismatches, and enforces fair Clash entries.</p>
+              <h3>4-Act Coach &amp; Fit-Check</h3>
+              <p>Voice-guided 4-act onboarding, 12-topic replayable How-to-Play guides &amp; 2–10 piece Fit-Check judge.</p>
             </button>
 
             <button class="closet-fn-card" type="button" role="tab" aria-selected="false"
-              data-fn-tag="06 · ATELIER DJ &amp; MOOD"
+              data-fn-tag="06 · ATELIER DJ &amp; FASHION WEEK"
               data-fn-img="./assets/closet-proud.webp"
-              data-fn-quote="“New tempo, darling. A proper runway demands a proper beat.”">
+              data-fn-quote="“It’s 清華 Fashion Week. I have eleven minutes for you. Use them.”">
               <small>06</small>
-              <h3>Atelier DJ &amp; Modes</h3>
-              <p>Cycles runway music tracks and unlocks Fashion Week &amp; midnight looks.</p>
+              <h3>Atelier DJ &amp; Moods</h3>
+              <p>Cycles runway tracks and unlocks Fashion Week (live 清華 promo today!) &amp; midnight looks.</p>
             </button>
           </div>
         </div>
@@ -840,7 +854,7 @@
             <div class="machine-node-top"><small>LAYER 02</small><span class="machine-led" id="led-1">READY</span></div>
             <h3>FastAPI</h3>
             <ul>
-              <li>Python 50.2%</li>
+              <li>Python 51.2%</li>
               <li>JWT &amp; Clean Fit Coins</li>
               <li>Render Docker</li>
             </ul>
@@ -913,12 +927,12 @@
 
         <div class="kpi-strip">
           <div class="kpi-cell">
-            <strong>50.2%</strong>
-            <span>Python (953 KB)</span>
+            <strong>51.2%</strong>
+            <span>Python (1,101 KB)</span>
             <p class="kpi-desc">FastAPI backend, AI vision pipelines &amp; mirrored SQL rules.</p>
           </div>
           <div class="kpi-cell">
-            <strong>851</strong>
+            <strong>885</strong>
             <span>Pytest Tests</span>
             <p class="kpi-desc">Automated API, SQL rule parity, AI fallback &amp; perf regression suite.</p>
           </div>
@@ -935,9 +949,9 @@
         </div>
 
         <div class="lang-bar">
-          <div class="lang-seg lang-py">Python 50.2%</div>
-          <div class="lang-seg lang-js">JS 31.0%</div>
-          <div class="lang-seg lang-css">CSS 18.8%</div>
+          <div class="lang-seg lang-py">Python 51.2%</div>
+          <div class="lang-seg lang-js">JS 30.5%</div>
+          <div class="lang-seg lang-css">CSS 18.3%</div>
         </div>
 
         <div class="marquee-viewport" aria-label="Live AURA application lookbook">
@@ -945,12 +959,18 @@
             <div class="marquee-shot"><img src="./assets/screen-learn.webp" alt="Learn room" /></div>
             <div class="marquee-shot"><img src="./assets/screen-learn_lesson.webp" alt="Lesson plate" /></div>
             <div class="marquee-shot"><img src="./assets/screen-wardrobe.webp" alt="My Wardrobe" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-weather.webp" alt="Weather &amp; Forecast board" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-dress.webp" alt="Dress Me leather board" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-diary.webp" alt="Weekly Style Diary book" /></div>
             <div class="marquee-shot"><img src="./assets/screen-verify.webp" alt="Outfit Verification" /></div>
             <div class="marquee-shot"><img src="./assets/screen-clash.webp" alt="Clash duel" /></div>
             <div class="marquee-shot"><img src="./assets/screen-leaderboard.webp" alt="Elo Leaderboard" /></div>
             <div class="marquee-shot"><img src="./assets/screen-learn.webp" alt="" /></div>
             <div class="marquee-shot"><img src="./assets/screen-learn_lesson.webp" alt="" /></div>
             <div class="marquee-shot"><img src="./assets/screen-wardrobe.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-weather.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-dress.webp" alt="" /></div>
+            <div class="marquee-shot"><img src="./assets/screen-diary.webp" alt="" /></div>
             <div class="marquee-shot"><img src="./assets/screen-verify.webp" alt="" /></div>
             <div class="marquee-shot"><img src="./assets/screen-clash.webp" alt="" /></div>
             <div class="marquee-shot"><img src="./assets/screen-leaderboard.webp" alt="" /></div>
@@ -1039,16 +1059,16 @@
         </div>
 
         <div class="future-grid">
-          <!-- Pillar 01: Achievements & Winner's Cabinet -->
+          <!-- Pillar 01: Planned Achievement Medals (mounts onto already-live Cabinet) -->
           <article class="future-card">
             <div class="future-card-head">
               <div>
-                <small>01 · ACHIEVEMENTS &amp; MILESTONES</small>
-                <h3>Achievements &amp; Trophy Cabinet</h3>
+                <small>01 · ACHIEVEMENTS &amp; PROFILE SHELF</small>
+                <h3>Achievement Medals</h3>
               </div>
               <div class="future-mini-switch">
-                <button class="aura-btn aura-btn--crimson active" id="btn-show-tray" type="button">MEDALS</button>
-                <button class="aura-btn" id="btn-show-cab" type="button">CABINET</button>
+                <button class="aura-btn aura-btn--crimson active" id="btn-show-tray" type="button">PLANNED MEDALS</button>
+                <button class="aura-btn" id="btn-show-cab" type="button">LIVE CABINET</button>
               </div>
             </div>
 
@@ -1069,7 +1089,7 @@
                   </article>
                   <article class="medal-slot">
                     <img decoding="sync" src="./assets/badge-new-look.webp" alt="The New Look achievement medal" />
-                    <strong>The New Look</strong><small>Ch. I &amp; II</small>
+                    <strong>The New Look</strong><small>Ch. I–III</small>
                   </article>
                   <article class="medal-slot">
                     <img decoding="sync" src="./assets/badge-september-eye.webp" alt="The September Eye achievement medal" />
@@ -1083,16 +1103,17 @@
               </div>
 
               <div class="winners-cabinet-stage" id="view-winners-cab" style="display:none">
+                <span class="cab-live-badge">ALREADY LIVE ON PROFILE</span>
                 <div class="cab-niche"><img src="./assets/win-trophy.webp" alt="Autumn Noir Trophy" /><span>Autumn Noir</span></div>
                 <div class="cab-niche"><img src="./assets/seal-gold.webp" alt="7-Day Gold Seal" /><span>7-Day Streak</span></div>
-                <div class="cab-niche"><img src="./assets/diary-book.webp" alt="Fit Diary" /><span>Fit Diary</span></div>
+                <div class="cab-niche"><img src="./assets/diary-book.webp" alt="Weekly Style Diary" /><span>Style Diary</span></div>
                 <div class="cab-niche"><img src="./assets/win-trophy.webp" style="opacity:0.35" alt="Slot 4 Open" /><span>Slot 4 Open</span></div>
               </div>
             </div>
 
             <ul class="future-points">
-              <li>Unlockable medals for Clash upsets, Taste Match accuracy, and daily streak seals.</li>
-              <li>Personal Winner’s Cabinet &amp; profile shelf to display earned seasonal trophies.</li>
+              <li>Planned unlockable medals for Clash upsets, Taste Match accuracy, and 0-mismatch streaks.</li>
+              <li>Mounts directly onto the already-live Winner’s Cabinet &amp; Weekly Style Diary on your profile.</li>
             </ul>
           </article>
 
@@ -1181,9 +1202,9 @@
         <small>STAGE 03 · FIT-CHECK &amp; RESILIENCE</small>
         <h3>Gemini Flash + Coin Cost Gate</h3>
         <ul>
-          <li>Multi-image fit-check verifies mirror selfie against 2–6 owned pieces</li>
-          <li>Clean Fit Coins: 1 free/day + Polar.sh packs fund paid Gemini billing</li>
-          <li>Groq + FashionCLIP ONNX fallback: an outage never blocks an upload</li>
+          <li>Multi-image fit-check verifies mirror selfie against 2–10 owned pieces (Clash or Diary)</li>
+          <li>Weather, Dress Me &amp; Color Critic hand outfits straight onto Verify Fit via Wear-to-Verify</li>
+          <li>Clean Fit Coins (1 free/day + Polar.sh) &amp; Groq + ONNX fallback: outages never block upload</li>
         </ul>
       </article>
     </div>
@@ -1209,7 +1230,7 @@
         <ul>
           <li><code>wardrobe_items</code> ownership verified server-side via Postgres RLS + JWT</li>
           <li><code>CHECK (entry_a &lt; entry_b)</code> guarantees canonical unordered pair deduplication</li>
-          <li><code>aura_save_outfit()</code> enforces 2–6 owned pieces (Dress = top + bottom)</li>
+          <li><code>aura_submit_verified_entry()</code> enforces 2–10 owned pieces (Dress = top + bottom)</li>
         </ul>
       </article>
       <article class="lens-card">
@@ -1223,17 +1244,17 @@
       </article>
       <article class="lens-card">
         <small>DEADLINE SETTLEMENT &amp; PARITY</small>
-        <h3>60s Scheduler + 813 Pytest</h3>
+        <h3>60s Scheduler + 885 Pytest</h3>
         <ul>
           <li><code>pg_cron</code> / APScheduler ticks every 60s to open voting &amp; settle deadlines</li>
           <li><code>server/aura/rules.py</code> mirrors every SQL constant for simulation &amp; audit</li>
-          <li>50.2% Python FastAPI · 813 passing pytest tests · Single Render Docker</li>
+          <li>51.2% Python FastAPI · 885 pytest tests · Single Render Docker</li>
         </ul>
       </article>
     </div>
     <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;color:var(--bone-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
       <span>ACTIVE ACT: <strong id="lens-s-sec" style="color:var(--gold-light)">01</strong></span>
-      <span>FASTAPI · POSTGRES SECURITY DEFINER + RLS · PG_CRON 60S · 813 PYTEST</span>
+      <span>FASTAPI · POSTGRES SECURITY DEFINER + RLS · PG_CRON 60S · 885 PYTEST</span>
     </div>
   </aside>
 
@@ -1257,6 +1278,91 @@
       <span>PRESS [L] OR [ESC] TO DISMISS</span>
     </div>
   </aside>
+
+  <!-- ==================== INTERACTIVE WEATHER & FORECAST WINDOW (CALL C.L.O.S.E.T.) ==================== -->
+  <div class="poster-modal closet-board-modal" id="weather-modal" role="dialog" aria-modal="true" aria-labelledby="deck-weather-title">
+    <div class="deck-weather-dialog">
+      <button class="deck-board-close" id="close-weather-modal" type="button" aria-label="Close Weather &amp; Forecast">×</button>
+      <section class="deck-weather-board" aria-label="C.L.O.S.E.T. Weather &amp; Forecast">
+        <img class="deck-weather-frame" src="./assets/weather/frame.webp" alt="" aria-hidden="true" draggable="false" />
+        <div class="deck-weather-inner">
+          <div class="deck-weather-audio-bar">
+            <button type="button" class="deck-weather-ico-btn" id="btn-weather-replay" aria-label="Replay C.L.O.S.E.T. forecast voice" title="Replay voice">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+            </button>
+            <button type="button" class="deck-weather-ico-btn deck-weather-mute-btn" id="btn-weather-mute" aria-label="Mute forecast voice" aria-pressed="false" title="Mute / Unmute">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3L12 5v14l-5-4.5H4z"/><path class="mute-waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute-cross" d="m16 9.5 5 5m0-5-5 5"/></svg>
+            </button>
+          </div>
+
+          <header class="deck-weather-head">
+            <img class="deck-weather-crest" src="./assets/weather/crest.webp" alt="" aria-hidden="true" draggable="false" />
+            <h2 class="deck-weather-title" id="deck-weather-title">Weather &amp; Forecast</h2>
+            <svg class="deck-weather-divider" viewBox="0 0 320 28" aria-hidden="true" fill="none">
+              <path d="M16 7h116M188 7h116" stroke="#c3a476" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M114 7c7 0 10 9 18 9 5 0 8-3 8-6.5 0-2.5-2-4.5-4.5-4.5-2 0-3.5 1.5-3.5 3.3M206 7c-7 0-10 9-18 9-5 0-8-3-8-6.5 0-2.5 2-4.5 4.5-4.5 2 0 3.5 1.5 3.5 3.3" stroke="#b38c56" stroke-width="1.25" stroke-linecap="round"/>
+              <path d="M160 2l2.3 7.6 7.7-3.1-4.8 6.5 7.3 2.5-7.6 1.8 3.6 7.2-6.4-4.7L160 26l-2.1-6.2-6.4 4.7 3.6-7.2-7.6-1.8 7.3-2.5-4.8-6.5 7.7 3.1z" fill="#b38c56"/>
+            </svg>
+            <div class="deck-weather-presets" id="deck-weather-presets" role="group" aria-label="Switch live weather condition">
+              <button type="button" class="deck-weather-pill is-active" data-weather-preset="cold">14°C · Chilly</button>
+              <button type="button" class="deck-weather-pill" data-weather-preset="rain">17°C · Rain</button>
+              <button type="button" class="deck-weather-pill" data-weather-preset="hot">31°C · Sunny</button>
+            </div>
+          </header>
+
+          <div class="deck-weather-hero">
+            <img class="deck-weather-hero-icon" id="deck-weather-icon" src="./assets/weather/icons/sunny-wind.webp" alt="Clear &amp; windy" />
+            <div class="deck-weather-readout">
+              <span class="deck-weather-temp" id="deck-weather-temp">14°C</span>
+              <span class="deck-weather-loc" id="deck-weather-loc">Hsinchu · Clear · 18 km/h wind</span>
+            </div>
+          </div>
+
+          <p class="deck-weather-line" id="deck-weather-line">“Winter is coming, honey, and the wind is disrespectful. Layer this jacket over your top before you freeze to death.”</p>
+
+          <div class="deck-weather-box">
+            <span class="deck-weather-corners" aria-hidden="true"></span>
+            <ul class="deck-weather-picks" id="deck-weather-picks" aria-label="Recommended weather outfit"></ul>
+            <button type="button" class="deck-weather-cta" id="btn-weather-wear">Wearing this →</button>
+            <p class="deck-board-handoff" id="deck-weather-handoff" role="status" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE DRESS ME LEATHER BOARD WINDOW (CALL C.L.O.S.E.T.) ==================== -->
+  <div class="poster-modal closet-board-modal" id="dress-me-modal" role="dialog" aria-modal="true" aria-labelledby="deck-dress-title">
+    <div class="deck-dress-dialog">
+      <button class="deck-board-close is-dark" id="close-dress-modal" type="button" aria-label="Close Dress Me">×</button>
+      <section class="deck-dress-board" aria-label="C.L.O.S.E.T. Dress Me">
+        <img class="deck-dress-frame" src="./assets/dress/board.webp" alt="" aria-hidden="true" draggable="false" />
+        <div class="deck-dress-inner">
+          <header class="deck-dress-head">
+            <img class="deck-dress-flourish" src="./assets/dress/flourish-left.webp" alt="" aria-hidden="true" draggable="false" />
+            <h2 class="deck-dress-title" id="deck-dress-title">Dress Me</h2>
+            <img class="deck-dress-flourish" src="./assets/dress/flourish-right.webp" alt="" aria-hidden="true" draggable="false" />
+          </header>
+
+          <div class="deck-dress-rail-stage">
+            <div class="deck-dress-rail" aria-hidden="true"></div>
+            <ul class="deck-dress-slots" id="deck-dress-slots" aria-label="Interactive Dress Me outfit slots"></ul>
+          </div>
+
+          <div class="deck-dress-actions">
+            <button type="button" class="deck-dress-img-btn" id="btn-deck-dress-shuffle" aria-label="Shuffle unlocked pieces">
+              <img src="./assets/dress/btn-shuffle.webp" alt="Shuffle Look" draggable="false" />
+            </button>
+            <button type="button" class="deck-dress-img-btn" id="btn-deck-dress-lockin" aria-label="Lock in fit and verify">
+              <img src="./assets/dress/btn-lock-in.webp" alt="Lock In Fit" draggable="false" />
+            </button>
+          </div>
+
+          <p class="deck-dress-foot" id="deck-dress-foot" role="status">Atelier Score: 88% Harmony · Ready for ‘90s Retro’</p>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <!-- ==================== FULL LORE FILM LIGHTBOX ==================== -->
   <div class="poster-modal" id="lore-modal" role="dialog" aria-modal="true" aria-label="The Order of the Golden Eye — Full Lore Film">
