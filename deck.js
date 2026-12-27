@@ -674,9 +674,9 @@ const POWER_SPECS = {
     width: '20%',
     img: './assets/screen-learn_lesson.webp',
     rows: [
-      ['Gate', 'Clear Ch. I or 3/3 Placement to enter Clashes.'],
-      ['Lessons', '2 chapters, 11 visual drills, 2 exams.'],
-      ['SQL', '<code>aura_grant_lesson()</code> · 2/day post-Ch. I.'],
+      ['Gate', 'Clear Ch. I for Clash voting &amp; entry; Ch. II + L2 to create.'],
+      ['Lessons', '3 chapters, 17 visual drills, 3 exams (Cutting, Dye, Textile).'],
+      ['SQL', '<code>aura_grant_lesson()</code> · 1 chapter/day cap.'],
     ],
   },
   2: {
@@ -686,7 +686,7 @@ const POWER_SPECS = {
     width: '80%',
     img: './assets/screen-wardrobe.webp',
     rows: [
-      ['Vault', 'Messy uploads → clean 3:4 studio cutouts across 6 slots.'],
+      ['Vault', 'Messy uploads → velvet-curtain studio cutouts across 6 slots.'],
       ['Paid Gemini', '<code>gemini-2.5-flash-image</code> 1:1 regeneration + alpha strip.'],
       ['Cost Gate', 'Clean Fit Coins (1 free/day + Polar packs, auto-refund).'],
     ],
@@ -698,21 +698,21 @@ const POWER_SPECS = {
     width: '80%',
     img: './assets/screen-verify.webp',
     rows: [
-      ['Fit-Check', '2–6 owned pieces checked vs mirror selfie.'],
+      ['Fit-Check', '2–10 owned pieces checked vs mirror selfie (+ Diary mode).'],
       ['Elo Engine', 'Atomic zero-sum Elo · <code>CHECK (entry_a &lt; entry_b)</code>.'],
-      ['Privacy', 'Open voting · YuNet <code>blur_heads.py</code> head-blur.'],
+      ['Arena', 'Gender scopes (All/M/F) · Practice Clash · YuNet head-blur.'],
     ],
   },
   4: {
     kicker: '04 · THE CROWN (ASCENSION)',
-    title: 'Trophy Tray & Elo Ranks',
+    title: 'Cabinet, Diary & Elo Ranks',
     pct: '80%',
     width: '80%',
     img: './assets/screen-leaderboard.webp',
     rows: [
       ['Ranks', '6 stylist tiers · immutable <code>aura_rewards</code>.'],
-      ['Trophies', 'Velvet medal tray + Winner’s Cabinet.'],
-      ['Streak', 'Daily fit (+5→+35/day) + Open-Meteo cues.'],
+      ['Live Vault', 'Winner’s Cabinet + flippable Weekly Style Diary book.'],
+      ['Daily Loop', 'Streak (+5→+35/day) + 12-icon Weather &amp; Dress Me.'],
     ],
   },
 };
@@ -772,8 +772,12 @@ document.getElementById('btn-close-power')?.addEventListener('click', closePower
 
 /* ==================== PAGE 08: STYLE ACADEMY PENDULUM SWING PHYSICS (SWIPE + MOUSE SWEEP) ==================== */
 const academyRail = document.getElementById('academy-rail');
-const ch1Row = document.getElementById('learn-rail-ch1');
-const ch2Row = document.getElementById('learn-rail-ch2');
+const chRows = {
+  '1': document.getElementById('learn-rail-ch1'),
+  '2': document.getElementById('learn-rail-ch2'),
+  '3': document.getElementById('learn-rail-ch3'),
+};
+let activeChapterKey = '1';
 
 const SWING_STIFF = 55;
 const SWING_DAMP = 4.5;
@@ -813,7 +817,7 @@ function initAcademySwing() {
 
   const tagAtPoint = (x, y) => document.elementFromPoint(x, y)?.closest?.('.swing-tag') || null;
   const visibleTags = () => {
-    const row = ch1Row?.style.display === 'none' ? ch2Row : ch1Row;
+    const row = chRows[activeChapterKey] || chRows['1'];
     return row ? Array.from(row.querySelectorAll('.swing-tag')) : [];
   };
 
@@ -872,7 +876,7 @@ function initAcademySwing() {
     }
   }, { passive: true });
   // Horizontal rail scroll on phone/narrow viewports swings every hanging tag
-  [ch1Row, ch2Row].forEach((row) => {
+  Object.values(chRows).forEach((row) => {
     if (!row) return;
     let lastScroll = 0;
     row.addEventListener('scroll', () => {
@@ -889,11 +893,13 @@ document.querySelectorAll('#chapter-tabs .atelier-pill').forEach((btn) => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#chapter-tabs .atelier-pill').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-    const isCh1 = btn.dataset.ch === '1';
-    if (ch1Row) ch1Row.style.display = isCh1 ? '' : 'none';
-    if (ch2Row) ch2Row.style.display = isCh1 ? 'none' : '';
+    const ch = btn.dataset.ch || '1';
+    activeChapterKey = ch;
+    Object.entries(chRows).forEach(([key, row]) => {
+      if (row) row.style.display = key === ch ? '' : 'none';
+    });
     playAudio('sfx-click', 0.25);
-    const activeRow = isCh1 ? ch1Row : ch2Row;
+    const activeRow = chRows[ch];
     activeRow?.querySelectorAll('.swing-tag').forEach((t, i) => {
       setTimeout(() => pushTag(t, 36 - i * 3), i * 35);
     });
@@ -1108,7 +1114,7 @@ document.getElementById('btn-reset-elo')?.addEventListener('click', () => {
   if (deltaBEl) { deltaBEl.textContent = 'BASE ELO'; deltaBEl.className = 'elo-delta'; }
 });
 
-/* ==================== PAGE 12: MEET C.L.O.S.E.T. INTERACTIVE FUNCTIONS + APP BUTTON ==================== */
+/* ==================== PAGE 12: MEET C.L.O.S.E.T. INTERACTIVE FUNCTIONS + WEATHER & DRESS ME WINDOWS ==================== */
 const closetFnCards = Array.from(document.querySelectorAll('#closet-fn-grid .closet-fn-card'));
 const closetFnImg = document.getElementById('closet-fn-img');
 const closetFnTag = document.getElementById('closet-fn-tag');
@@ -1117,7 +1123,7 @@ const closet3dStage = document.getElementById('closet-3d-stage');
 const deckCallBtn = document.getElementById('deck-closet-call-btn');
 const deckCallMenu = document.getElementById('deck-closet-menu');
 
-function selectClosetFn(idx) {
+function selectClosetFn(idx, customTag = '', customQuote = '') {
   const card = closetFnCards[idx];
   if (!card) return;
   closetFnCards.forEach((c) => {
@@ -1125,8 +1131,8 @@ function selectClosetFn(idx) {
     c.classList.toggle('is-active', on);
     c.setAttribute('aria-selected', String(on));
   });
-  if (closetFnTag && card.dataset.fnTag) closetFnTag.textContent = card.dataset.fnTag;
-  if (closetFnQuote && card.dataset.fnQuote) closetFnQuote.textContent = card.dataset.fnQuote;
+  if (closetFnTag) closetFnTag.textContent = customTag || card.dataset.fnTag || '';
+  if (closetFnQuote) closetFnQuote.textContent = customQuote || card.dataset.fnQuote || '';
   if (closetFnImg && card.dataset.fnImg) closetFnImg.src = card.dataset.fnImg;
   playAudio('sfx-click', 0.24);
 }
@@ -1140,8 +1146,260 @@ function toggleClosetCallMenu(force) {
   playAudio('sfx-click', 0.25);
 }
 
+/* Interactive Weather & Forecast Modal */
+const weatherModal = document.getElementById('weather-modal');
+const weatherVoiceAudio = document.getElementById('weather-voice-audio');
+const weatherIconEl = document.getElementById('deck-weather-icon');
+const weatherTempEl = document.getElementById('deck-weather-temp');
+const weatherLocEl = document.getElementById('deck-weather-loc');
+const weatherLineEl = document.getElementById('deck-weather-line');
+const weatherPicksEl = document.getElementById('deck-weather-picks');
+const weatherHandoffEl = document.getElementById('deck-weather-handoff');
+const btnWeatherMute = document.getElementById('btn-weather-mute');
+let weatherMuted = false;
+let activeWeatherKey = 'cold';
+
+const WEATHER_PRESETS = {
+  cold: {
+    temp: '14°C',
+    loc: 'Hsinchu · Clear · 18 km/h wind',
+    icon: './assets/weather/icons/sunny-wind.webp',
+    alt: 'Clear and brisk',
+    audio: './assets/weather/weather_cold_ok.mp3',
+    line: '“Winter is coming, honey, and the wind is disrespectful. Layer this jacket over your top before you freeze to death.”',
+    picks: [
+      { img: './assets/garment-03_coat.webp', name: 'Charcoal Coat' },
+      { img: './assets/garment-05_shirt.webp', name: 'Ivory Shirt' },
+      { img: './assets/garment-04_trousers.webp', name: 'Tailored Trousers' },
+      { img: './assets/garment-06_loafers.webp', name: 'Leather Loafers' },
+    ],
+  },
+  rain: {
+    temp: '17°C',
+    loc: 'Hsinchu · Light rain · 4.2 mm',
+    icon: './assets/weather/icons/light-rain.webp',
+    alt: 'Light rain',
+    audio: './assets/weather/weather_rain_ok.mp3',
+    line: '“It’s pouring outside, darling, and we are NOT doing wet-dog chic. Grab this outerwear and closed shoes—consider it a fashion forecast.”',
+    picks: [
+      { img: './assets/clean-jacket.webp', name: 'Weather Jacket' },
+      { img: './assets/garment-01_blazer.webp', name: 'Velvet Blazer' },
+      { img: './assets/garment-04_trousers.webp', name: 'Charcoal Trousers' },
+      { img: './assets/clean-boots.webp', name: 'Rain Boots' },
+    ],
+  },
+  hot: {
+    temp: '31°C',
+    loc: 'Hsinchu · Clear · 6 km/h wind',
+    icon: './assets/weather/icons/sunny.webp',
+    alt: 'Warm and sunny',
+    audio: './assets/weather/weather_hot_ok.mp3',
+    line: '“Thirty-one degrees and blazing. Some like it hot, darling, I prefer breathable. Throw on this light fit and survive.”',
+    picks: [
+      { img: './assets/garment-02_slip_dress.webp', name: 'Silk Slip Dress' },
+      { img: './assets/clean-tee.webp', name: 'Breathable Tee' },
+      { img: './assets/garment-06_loafers.webp', name: 'Leather Loafers' },
+    ],
+  },
+};
+
+function playWeatherVoice(src) {
+  if (!weatherVoiceAudio || weatherMuted || !src) return;
+  weatherVoiceAudio.pause();
+  weatherVoiceAudio.src = src;
+  weatherVoiceAudio.volume = 0.88;
+  weatherVoiceAudio.currentTime = 0;
+  weatherVoiceAudio.play().catch(() => {});
+}
+
+function renderWeatherPreset(key, shouldSpeak = false) {
+  const preset = WEATHER_PRESETS[key] || WEATHER_PRESETS.cold;
+  activeWeatherKey = key;
+  document.querySelectorAll('#deck-weather-presets .deck-weather-pill').forEach((b) => {
+    b.classList.toggle('is-active', b.dataset.weatherPreset === key);
+  });
+  if (weatherIconEl) { weatherIconEl.src = preset.icon; weatherIconEl.alt = preset.alt; }
+  if (weatherTempEl) weatherTempEl.textContent = preset.temp;
+  if (weatherLocEl) weatherLocEl.textContent = preset.loc;
+  if (weatherLineEl) weatherLineEl.textContent = preset.line;
+  if (weatherPicksEl) {
+    weatherPicksEl.innerHTML = preset.picks
+      .map((p) => `<li class="deck-weather-pick"><img src="${p.img}" alt="${p.name}" /><span>${p.name}</span></li>`)
+      .join('');
+  }
+  if (weatherHandoffEl) { weatherHandoffEl.hidden = true; weatherHandoffEl.textContent = ''; }
+  if (shouldSpeak) playWeatherVoice(preset.audio);
+}
+
+function openWeatherModal() {
+  toggleClosetCallMenu(false);
+  closeDressModal();
+  selectClosetFn(0);
+  renderWeatherPreset(activeWeatherKey, true);
+  weatherModal?.classList.add('open');
+}
+
+function closeWeatherModal() {
+  weatherModal?.classList.remove('open');
+  if (weatherVoiceAudio) { weatherVoiceAudio.pause(); weatherVoiceAudio.currentTime = 0; }
+}
+
+document.querySelectorAll('#deck-weather-presets .deck-weather-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    playAudio('sfx-click', 0.2);
+    renderWeatherPreset(btn.dataset.weatherPreset || 'cold', true);
+  });
+});
+document.getElementById('btn-weather-replay')?.addEventListener('click', () => {
+  weatherMuted = false;
+  if (btnWeatherMute) btnWeatherMute.setAttribute('aria-pressed', 'false');
+  playWeatherVoice((WEATHER_PRESETS[activeWeatherKey] || WEATHER_PRESETS.cold).audio);
+});
+btnWeatherMute?.addEventListener('click', () => {
+  weatherMuted = !weatherMuted;
+  btnWeatherMute.setAttribute('aria-pressed', String(weatherMuted));
+  if (weatherMuted && weatherVoiceAudio) weatherVoiceAudio.pause();
+  else playWeatherVoice((WEATHER_PRESETS[activeWeatherKey] || WEATHER_PRESETS.cold).audio);
+});
+document.getElementById('btn-weather-wear')?.addEventListener('click', () => {
+  playAudio('sfx-stamp', 0.55);
+  if (weatherHandoffEl) {
+    weatherHandoffEl.textContent = 'Pre-loaded onto Verify Fit rack → Style Diary or Clash (shoes included)';
+    weatherHandoffEl.hidden = false;
+  }
+});
+document.getElementById('close-weather-modal')?.addEventListener('click', closeWeatherModal);
+weatherModal?.addEventListener('click', (e) => { if (e.target === weatherModal) closeWeatherModal(); });
+
+/* Interactive Stitched-Leather Dress Me Modal */
+const dressModal = document.getElementById('dress-me-modal');
+const dressSlotsEl = document.getElementById('deck-dress-slots');
+const dressFootEl = document.getElementById('deck-dress-foot');
+
+const DRESS_POOL = [
+  [
+    { name: 'Velvet Blazer', meta: 'Outerwear · Burgundy', img: './assets/garment-01_blazer.webp', isShoe: false },
+    { name: 'Charcoal Coat', meta: 'Outerwear · Charcoal', img: './assets/garment-03_coat.webp', isShoe: false },
+    { name: 'Studio Jacket', meta: 'Outerwear · Olive', img: './assets/clean-jacket.webp', isShoe: false },
+  ],
+  [
+    { name: 'Ivory Poplin Shirt', meta: 'Top · Ivory', img: './assets/garment-05_shirt.webp', isShoe: false },
+    { name: 'Silk Slip Dress', meta: 'Dress · Champagne', img: './assets/garment-02_slip_dress.webp', isShoe: false },
+    { name: 'Atelier Studio Tee', meta: 'Top · White', img: './assets/clean-tee.webp', isShoe: false },
+  ],
+  [
+    { name: 'Charcoal Trousers', meta: 'Bottom · Charcoal', img: './assets/garment-04_trousers.webp', isShoe: false },
+    { name: 'Tailored Overcoat', meta: 'Outerwear · Charcoal', img: './assets/garment-03_coat.webp', isShoe: false },
+    { name: 'Atelier Studio Jacket', meta: 'Outerwear · Olive', img: './assets/clean-jacket.webp', isShoe: false },
+  ],
+  [
+    { name: 'Leather Loafers', meta: 'Shoes · Espresso', img: './assets/garment-06_loafers.webp', isShoe: true },
+    { name: 'Atelier Boots', meta: 'Shoes · Noir', img: './assets/clean-boots.webp', isShoe: true },
+  ],
+];
+
+const dressState = {
+  indices: [0, 0, 0, 0],
+  locked: [false, false, false, false],
+};
+const DRESS_SCORES = [92, 88, 90, 86, 94];
+
+function renderDressBoard(shuffledSlots = []) {
+  if (!dressSlotsEl) return;
+  const shuffleSet = new Set(shuffledSlots);
+  dressSlotsEl.innerHTML = DRESS_POOL.map((pool, slotIdx) => {
+    const item = pool[dressState.indices[slotIdx] % pool.length];
+    const locked = dressState.locked[slotIdx];
+    const swing = shuffleSet.has(slotIdx) ? ' is-shuffling' : '';
+    const visual = item.isShoe
+      ? `<div class="deck-dress-shoe-stage${swing}"><div class="deck-dress-photo is-shoe"><img src="${item.img}" alt="${item.name}" /></div><span class="deck-dress-shelf" aria-hidden="true"></span></div>`
+      : `<div class="deck-dress-hang${swing}"><img class="deck-dress-hanger" src="./assets/hanger.webp" alt="" aria-hidden="true" /><div class="deck-dress-photo"><img src="${item.img}" alt="${item.name}" /></div></div>`;
+    return `<li class="deck-dress-slot${locked ? ' is-locked' : ''}">
+      <button type="button" class="deck-dress-lock${locked ? ' is-locked' : ''}" data-dress-lock="${slotIdx}" aria-pressed="${locked}">
+        <span class="lbl-lock">Lock</span>
+        <img class="deck-dress-lock-img is-locked-img" src="./assets/dress/toggle-locked.webp" alt="" aria-hidden="true" />
+        <img class="deck-dress-lock-img is-unlocked-img" src="./assets/dress/toggle-unlocked.webp" alt="" aria-hidden="true" />
+        <span class="lbl-unlock">Unlocked</span>
+      </button>
+      ${visual}
+      <strong class="deck-dress-name">${item.name}</strong>
+      <small class="deck-dress-meta">${item.meta}</small>
+    </li>`;
+  }).join('');
+
+  dressSlotsEl.querySelectorAll('[data-dress-lock]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.dressLock);
+      dressState.locked[i] = !dressState.locked[i];
+      playAudio('sfx-click', 0.22);
+      renderDressBoard();
+    });
+  });
+
+  if (dressFootEl && !dressFootEl.classList.contains('is-confirmed')) {
+    const sum = dressState.indices.reduce((a, b) => a + b, 0);
+    const score = DRESS_SCORES[sum % DRESS_SCORES.length];
+    const lockedCount = dressState.locked.filter(Boolean).length;
+    dressFootEl.textContent = `${lockedCount ? `${lockedCount} locked · ` : ''}Atelier Score: ${score}% Harmony · Ready for ‘90s Retro’`;
+  }
+}
+
+function openDressModal() {
+  toggleClosetCallMenu(false);
+  closeWeatherModal();
+  selectClosetFn(0);
+  if (dressFootEl) dressFootEl.classList.remove('is-confirmed');
+  renderDressBoard();
+  dressModal?.classList.add('open');
+}
+
+function closeDressModal() {
+  dressModal?.classList.remove('open');
+}
+
+document.getElementById('btn-deck-dress-shuffle')?.addEventListener('click', () => {
+  if (dressFootEl) dressFootEl.classList.remove('is-confirmed');
+  const unlocked = dressState.locked.map((l, i) => (l ? -1 : i)).filter((i) => i >= 0);
+  if (!unlocked.length) {
+    playAudio('sfx-click', 0.2);
+    if (dressFootEl) dressFootEl.textContent = 'All pieces are locked — unlock a piece to shuffle, darling.';
+    return;
+  }
+  unlocked.forEach((i) => {
+    dressState.indices[i] = (dressState.indices[i] + 1) % DRESS_POOL[i].length;
+  });
+  playAudio('sfx-click', 0.28);
+  renderDressBoard(unlocked);
+});
+
+document.getElementById('btn-deck-dress-lockin')?.addEventListener('click', () => {
+  playAudio('sfx-stamp', 0.58);
+  if (dressFootEl) {
+    dressFootEl.classList.add('is-confirmed');
+    dressFootEl.textContent = 'Locked in! Pre-loaded onto Verify Fit rack → Style Diary or Clash';
+  }
+});
+
+document.getElementById('close-dress-modal')?.addEventListener('click', closeDressModal);
+dressModal?.addEventListener('click', (e) => { if (e.target === dressModal) closeDressModal(); });
+
 closetFnCards.forEach((card, idx) => {
-  card.addEventListener('click', () => selectClosetFn(idx));
+  card.addEventListener('click', (e) => {
+    const pop = e.target?.closest?.('[data-open-modal]');
+    if (pop) {
+      e.stopPropagation();
+      if (pop.dataset.openModal === 'dress') openDressModal();
+      else if (pop.dataset.openModal === 'weather') openWeatherModal();
+      return;
+    }
+    selectClosetFn(idx);
+  });
+  card.addEventListener('keydown', (e) => {
+    if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      selectClosetFn(idx);
+    }
+  });
 });
 
 deckCallBtn?.addEventListener('click', (e) => {
@@ -1150,7 +1408,16 @@ deckCallBtn?.addEventListener('click', (e) => {
 });
 document.querySelectorAll('#deck-closet-menu .deck-menu-item').forEach((item) => {
   item.addEventListener('click', () => {
-    selectClosetFn(Number(item.dataset.fnIndex || 0));
+    const modalKind = item.dataset.openModal;
+    if (modalKind === 'dress') {
+      openDressModal();
+      return;
+    }
+    if (modalKind === 'weather') {
+      openWeatherModal();
+      return;
+    }
+    selectClosetFn(Number(item.dataset.fnIndex || 0), item.dataset.customTag || '', item.dataset.customQuote || '');
     toggleClosetCallMenu(false);
   });
 });
@@ -1183,12 +1450,12 @@ const MACHINE_TRACES = {
     ],
   },
   verify: {
-    foots: ['SELECT 2–6 GARMENTS', 'OWNERSHIP JWT CHECK', 'GEMINI VLM + BLUR_HEADS', 'aura_save_outfit()'],
+    foots: ['SELECT 2–10 GARMENTS', 'OWNERSHIP JWT CHECK', 'GEMINI VLM + BLUR_HEADS', 'aura_submit_verified_entry()'],
     steps: [
-      'FIT-CHECK · LAYER 01 BROWSER — Selects 2–6 pieces + mirror selfie.',
+      'FIT-CHECK · LAYER 01 BROWSER — Selects 2–10 pieces + mirror selfie (Clash or Diary).',
       'FIT-CHECK · LAYER 02 FASTAPI — Verifies server-side garment ownership.',
       'FIT-CHECK · LAYER 03 AI VISION — Gemini VLM + FashionCLIP fallback + YuNet head-blur.',
-      'FIT-CHECK · LAYER 04 SUPABASE — aura_save_outfit() queues verified Clash fit.',
+      'FIT-CHECK · LAYER 04 SUPABASE — aura_submit_verified_entry() queues verified Clash fit.',
     ],
   },
   vote: {
@@ -1377,12 +1644,17 @@ window.addEventListener('keydown', (e) => {
     togglePortal(false);
     closePoster();
     closeLoreFilm();
+    closeWeatherModal();
+    closeDressModal();
     closePowerPanel();
     toggleClosetCallMenu(false);
     return;
   }
 
-  // While the full lore film or poster lightbox is open, let Space control video and block slide jumps
+  // While any board modal, full lore film, or poster lightbox is open, block slide jumps
+  if (weatherModal?.classList.contains('open') || dressModal?.classList.contains('open')) {
+    return;
+  }
   if (loreModal?.classList.contains('open')) {
     if (k === ' ') {
       e.preventDefault();
